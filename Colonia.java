@@ -3,18 +3,18 @@ import java.util.List;
 
 public class Colonia{
 	private static int totalId=0;
-	private int id=0;
+	private int id;
 	private String nome;
 	private String planeta;
-	private int nMissoesFeitas;
+	private int nMissoesConcluidas;
 	private List<Habitante> habitantes;
 	
-	public Colonia (String nome, String email, String profissao, String planeta, int nMissoesFeitas){
-		this.id=totalId++;
+	public Colonia (String nome, String planeta, int nMissoesConcluidas){
+		this.id=totalId;
 		totalId++;
 		this.nome=nome;
 		this.planeta=planeta;
-		this.nMissoesFeitas=0;
+		this.nMissoesConcluidas=nMissoesConcluidas;
 		habitantes = new ArrayList<>();
 	}
 	
@@ -51,7 +51,7 @@ public class Colonia{
     }
 
     public void setNMissoesConcluidas(int numeroMissoesConcluidas){
-        this.nMissoesConcluidas = nMissoesConcluidas;
+        this.nMissoesConcluidas = numeroMissoesConcluidas;
     }
 	public void novaMissaoConcluida(){//Adicionar uma nova missao que tenha sido concluida
         this.nMissoesConcluidas++;
@@ -77,7 +77,7 @@ public class Colonia{
     }
 	@Override
     public String toString() {
-        return "Colónia [ID=" + id + ", Nome=" + nome + ", Planeta=" + planeta + ", Habitantes=" + habitantes.size() + ", Missões Concluídas=" + numeroMissoesConcluidas + "]";
+        return "Colónia [ID=" + id + ", Nome=" + nome + ", Planeta=" + planeta + ", Habitantes=" + habitantes.size() + ", Missões Concluídas=" + nMissoesConcluidas + "]";
 		//imprimimos colonia de forma direita com o toString
 	}
 }
