@@ -56,8 +56,8 @@ public class Descoberta {
     public String toString() {
         return "Descoberta [ID=" + idDescoberta + 
                ", Tipo=" + tipoDescoberta + 
-               ", Missão=" + (missaoAssociada != null ? missaoAssociada.getDesignacao() : "N/A") + 
-               ", Responsável=" + (habitanteResponsavel != null ? habitanteResponsavel.getNome() : "N/A") + 
+               ", Missão=" + (missaoAssociada.getDesignacao()) + 
+               ", Responsável=" + (habitanteResponsavel.getNome()) + 
                ", Data=" + data + 
                ", Descrição=" + descricao + "]";
     }
