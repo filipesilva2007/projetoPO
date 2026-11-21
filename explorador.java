@@ -1,7 +1,7 @@
-public class explorador extends Habitante{
+public class Explorador extends Habitante{
     private String localDeExploracao;
     
-    public explorador(String nome, String email, String profissao, String localDeExploracao){
+    public Explorador(String nome, String email, String profissao, String localDeExploracao){
         super(nome, email, profissao);
         this.localDeExploracao=localDeExploracao;
     }

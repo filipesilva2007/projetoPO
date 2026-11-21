@@ -58,26 +58,27 @@ public class Colonia{
 	}
 	
 	public void adicionarHabitante(Habitante habitante){
-		for (int i=0;i<habitantes.size();i++) { // Percorrer a lista
-			Habitante h = habitantes.get(i);
+    for (int i = 0; i < habitantes.size(); i++) { //percorrer a lista de habitantes para verificar se o habitante já existe
+        Habitante h = habitantes.get(i);// habitantes h fica temporariamente com o habitante da lista de habitantes na posição i
         
-			//h.getId->fica com o id de cada habitante a cada vez q o ciclo corre e percorre o id de todos os habitantes da colonia
-			if (h.getId() == habitante.getId()){ //compara o id dos habitantes da colonia com oque queremos adicionar
-				System.out.println("Esse habitante já existe!");
-				return;//Sai assim q encontra o habitante que pretendemos adicionar
-			}
-		}
-		//se percorremos a lista toda sem encontrar nenhum habitante com o mesmo id ent n é repetido e podemos adiciona-lo a colonia
-		habitantes.add(habitante);
-		System.out.println("Habitante adicionado com sucesso!");
+        // Comparamos o id temporario da variavel h com o id do habitante que queremos adicionar, se forem iguais significa que o habitante já existe na colonia
+        if (h.getIdHabitante() == habitante.getIdHabitante()){ 
+            System.out.println("Esse habitante já existe nesta colónia!");
+            return; // Sai assim que encontra um habitante igual
+        }
+    }
+    
+    // Se percorrer a lista toda sem encontrar nenhum igual adiciona o habitante a colonia
+    habitantes.add(habitante);
+    System.out.println("Habitante adicionado com sucesso!");
 	}
 	
-	public boolean removerHabitante(Habitante habitante){
+	public boolean removerHabitante(Habitante habitante){//remover habitante da colonia
         return habitantes.remove(habitante);
     }
 	@Override
     public String toString() {
         return "Colónia [ID=" + id + ", Nome=" + nome + ", Planeta=" + planeta + ", Habitantes=" + habitantes.size() + ", Missões Concluídas=" + nMissoesConcluidas + "]";
-		//imprimimos colonia de forma direita com o toString
+		//imprimimos colonia de forma certa com o toString
 	}
 }
