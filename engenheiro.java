@@ -1,7 +1,7 @@
-public class engenheiro extends Habitante{
+public class Engenheiro extends Habitante{
     private String especialidade;
     
-    public engenheiro(String nome, String email, String profissao, String especialidade){
+    public Engenheiro(String nome, String email, String profissao, String especialidade){
         super(nome, email, profissao);
         this.especialidade=especialidade;
     }

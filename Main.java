@@ -9,7 +9,7 @@ public class Main {
 
         System.out.println("\n-----HABITANTES-----");
         Cientista ana = new Cientista("Ana Silva", "ana@colonia.pt", "Geóloga", "Geologia");
-        engenheiro rui = new engenheiro("Rui Costa", "rui@colonia.pt", "Mecânico", "Robótica");
+        Engenheiro rui = new Engenheiro("Rui Costa", "rui@colonia.pt", "Mecânico", "Robótica");
         Explorador eva = new Explorador("Eva Lopes", "eva@colonia.pt", "Piloto", "Cratera Norte");
 
         c1.adicionarHabitante(ana);
