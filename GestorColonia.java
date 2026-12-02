@@ -1,26 +1,48 @@
-public class GestorColonia extends Utilizador{
-    private static int totalIdGestor=0;// id unico de gestor
-	private int idGestor;
-    private int nMissoesSupervisionadas;
-    
-    public GestorColonia(String nome, String email, int nMissoesSupervisionadas){
+//import java.util.ArrayList;
+//import java.util.List;
+
+public class GestorColonia extends Utilizador {
+
+    private static int totalIdGestor = 0;
+    private int idGestor;
+    private Colonia colonia;
+
+    public GestorColonia(String nome, String email) {
         super(nome, email);
         totalIdGestor++;
-        this.idGestor=totalIdGestor;
-        this.nMissoesSupervisionadas=nMissoesSupervisionadas;
+        this.idGestor = totalIdGestor;
     }
-    
-    //getter
-    public int getIdGestor(){
+
+    // Getters
+
+    public int getIdGestor() {
         return idGestor;
     }
-    public int getNMissoesSupervisionadas(){
-        return nMissoesSupervisionadas;
+
+    public Colonia getColonia() {
+        return colonia;
     }
-    
-    //setter
-    public void setNMissoesSupervisionadas(int nMissoesSupervisionadas){
-        this.nMissoesSupervisionadas = nMissoesSupervisionadas;
+
+    // Setters
+
+    public void setColonia(Colonia colonia) {
+        this.colonia = colonia;
     }
-    
+
+    // Estatísticas
+
+    public int calcularMissoesSupervisionadas() {
+
+        if (colonia == null) {
+            return 0;
+        }
+        int total = 0;
+
+        for (Missao missao : colonia.getMissoes()) {
+            if (missao.getGestorResponsavel().equals(this)) {
+                total++;
+            }
+        }
+        return total;
+    }
 }

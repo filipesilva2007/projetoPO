@@ -2,26 +2,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Missao {
+
     private static int totalIdMissao = 0;
     private int idMissao;
     private String designacao;
     private String objetivo;
-    private List<Habitante> equipaParticipante;// Lista de habitantes que participam na missão
+    private List<Habitante> equipaParticipante;
+    private List<Descoberta> descobertas;
     private GestorColonia gestorResponsavel;
-    private String estado; // "planeada", "em curso", "concluída"
+    private EstadoMissao estado;
 
     // Construtor
+
     public Missao(String designacao, String objetivo, GestorColonia gestorResponsavel) {
+
         totalIdMissao++;
         this.idMissao = totalIdMissao;
         this.designacao = designacao;
         this.objetivo = objetivo;
         this.gestorResponsavel = gestorResponsavel;
         this.equipaParticipante = new ArrayList<>();
-        this.estado = "planeada"; // Estado padrão quando é criada uma nova missao 
+        this.descobertas = new ArrayList<>();
+        this.estado = EstadoMissao.PLANEADA;
     }
 
     // Getters
+
     public int getIdMissao() {
         return idMissao;
     }
@@ -35,18 +41,23 @@ public class Missao {
     }
 
     public List<Habitante> getEquipaParticipante() {
-        return equipaParticipante;
+        return new ArrayList<>(equipaParticipante);
+    }
+
+    public List<Descoberta> getDescobertas() {
+        return new ArrayList<>(descobertas);
     }
 
     public GestorColonia getGestorResponsavel() {
         return gestorResponsavel;
     }
 
-    public String getEstado() {
+    public EstadoMissao getEstado() {
         return estado;
     }
 
     // Setters
+
     public void setDesignacao(String designacao) {
         this.designacao = designacao;
     }
@@ -59,38 +70,68 @@ public class Missao {
         this.gestorResponsavel = gestorResponsavel;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
+    // Alterar estado
 
-    // Métodos úteis de gestão da missão
-    
-    public void adicionarParticipante(Habitante habitante) { // feito pelo chat tentar simplificar o maximo o metodo de adicionar um habitante sem este ser repetido na lista de participantes da missão
-        if (!equipaParticipante.contains(habitante)) {
-            equipaParticipante.add(habitante);
-            System.out.println("Habitante adicionado à missão com sucesso!");
-        } else {
-            System.out.println("Este habitante já faz parte da equipa desta missão.");
+    public void alterarEstado(EstadoMissao estado) {
+        if (estado != null) {
+            this.estado = estado;
         }
     }
 
-    public boolean removerParticipante(Habitante habitante) { // true é sucesso e false é falha na remoção do habitante da missão podia n tar inscrito na missao sequer e assim ja temos um retorno logico
-        boolean removed = equipaParticipante.remove(habitante);// mantivemos a funcao como booelan para usar o valor logico dela para depois poder usar isso para outras funcoes que dependam do sucesso ou falha da remocao do habitante da missao
-        if (removed) {
-            System.out.println("Habitante removido da missão com sucesso!");
-        } else {
-            System.out.println("Este habitante não faz parte da equipa desta missão.");
+    // Gestão de participantes
+
+    public boolean adicionarParticipante(Habitante habitante) {
+
+        if (habitante == null || equipaParticipante.contains(habitante)) {
+            return false;
         }
-        return removed;
+        if (habitante.getColonia() == null || gestorResponsavel.getColonia() == null || habitante.getColonia() != gestorResponsavel.getColonia()) {
+            return false;
+        }
+
+        equipaParticipante.add(habitante);
+        habitante.adicionarMissao(this);
+        return true;
     }
+
+    public boolean removerParticipante(Habitante habitante) {
+
+        if (habitante == null || !equipaParticipante.contains(habitante)) {
+            return false;
+        }
+
+        equipaParticipante.remove(habitante);
+        habitante.removerMissao(this);
+
+        return true;
+    }
+
+    // Gestão de descobertas
+
+    public boolean adicionarDescoberta(Descoberta descoberta) {
+
+        if (descoberta == null || descobertas.contains(descoberta)) {
+            return false;
+        }
+        if (descoberta.getMissaoAssociada() != this) {
+            return false;
+        }
+
+        descobertas.add(descoberta);
+        return true;
+    }
+
+    // toString
 
     @Override
     public String toString() {
-        return "Missão [ID=" + idMissao + 
-               ", Designação=" + designacao + 
-               ", Objetivo=" + objetivo + 
-               ", Estado=" + estado + 
-               ", Gestor=" + (gestorResponsavel.getNome()) + 
-               ", Nº Participantes=" + equipaParticipante.size() + "]";
+        return "Missão [ID=" + idMissao +
+                ", Designação=" + designacao +
+                ", Objetivo=" + objetivo +
+                ", Estado=" + estado +
+                ", Gestor=" + (gestorResponsavel != null ?
+                    gestorResponsavel.getNome() : "Sem gestor") +
+                ", Nº Participantes=" + equipaParticipante.size() +
+                ", Nº Descobertas=" + descobertas.size() + "]";
     }
 }
