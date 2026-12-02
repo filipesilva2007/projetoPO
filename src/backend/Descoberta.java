@@ -1,14 +1,20 @@
+package backend;
+import java.time.LocalDate;
+
 public class Descoberta {
+
     private static int totalIdDescoberta = 0;
     private int idDescoberta;
     private Missao missaoAssociada;
     private Habitante habitanteResponsavel;
     private String tipoDescoberta;
-    private String data; // Podes usar String para simplificar, ou LocalDate
+    private LocalDate data;
     private String descricao;
 
     // Construtor
-    public Descoberta(Missao missaoAssociada, Habitante habitanteResponsavel, String tipoDescoberta, String data, String descricao) {
+
+    public Descoberta(Missao missaoAssociada, Habitante habitanteResponsavel,String tipoDescoberta, LocalDate data, String descricao) {
+
         totalIdDescoberta++;
         this.idDescoberta = totalIdDescoberta;
         this.missaoAssociada = missaoAssociada;
@@ -19,6 +25,7 @@ public class Descoberta {
     }
 
     // Getters
+
     public int getIdDescoberta() {
         return idDescoberta;
     }
@@ -35,7 +42,7 @@ public class Descoberta {
         return tipoDescoberta;
     }
 
-    public String getData() {
+    public LocalDate getData() {
         return data;
     }
 
@@ -44,6 +51,7 @@ public class Descoberta {
     }
 
     // Setters
+
     public void setTipoDescoberta(String tipoDescoberta) {
         this.tipoDescoberta = tipoDescoberta;
     }
@@ -52,13 +60,15 @@ public class Descoberta {
         this.descricao = descricao;
     }
 
+    // toString
+
     @Override
     public String toString() {
-        return "Descoberta [ID=" + idDescoberta + 
-               ", Tipo=" + tipoDescoberta + 
-               ", Missão=" + (missaoAssociada.getDesignacao()) + 
-               ", Responsável=" + (habitanteResponsavel.getNome()) + 
-               ", Data=" + data + 
-               ", Descrição=" + descricao + "]";
+        return "Descoberta [ID=" + idDescoberta +
+                ", Tipo=" + tipoDescoberta +
+                ", Missão=" + missaoAssociada.getDesignacao() +
+                ", Responsável=" + habitanteResponsavel.getNome() +
+                ", Data=" + data +
+                ", Descrição=" + descricao + "]";
     }
 }

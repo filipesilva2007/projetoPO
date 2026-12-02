@@ -1,3 +1,4 @@
+package backend;
 public class AdminColonia extends Utilizador {
     private static int totalIdAdmin=0;// id unico de admin
 	private int idAdmin;

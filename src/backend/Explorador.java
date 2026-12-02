@@ -1,3 +1,4 @@
+package backend;
 public class Explorador extends Habitante{
     private String localDeExploracao;
     

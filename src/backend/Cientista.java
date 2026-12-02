@@ -1,3 +1,4 @@
+package backend;
 public class Cientista extends Habitante{
     private String areaCientifica;
     
