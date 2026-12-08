@@ -1,5 +1,8 @@
 package backend;
-public abstract class Utilizador{
+
+import java.io.Serializable;
+
+public abstract class Utilizador implements Serializable{
     
     private String nome;
     private String email;

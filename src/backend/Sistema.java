@@ -3,7 +3,8 @@ package backend;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.Serializable;
-public class Sistema implements Serializable{
+
+public class Sistema implements Serializable {
 
     private List<Colonia> colonias;
     private ListaUtilizadores listaUtilizadores;

@@ -1,4 +1,7 @@
+
 package frontend;
+
+import java.time.LocalDate;
 
 import backend.AdminColonia;
 import backend.Cientista;
@@ -10,180 +13,282 @@ import backend.Explorador;
 import backend.GestorColonia;
 import backend.Habitante;
 import backend.Missao;
-import java.time.LocalDate;
+import backend.Persistencia;
+import backend.Sistema;
+import backend.Utilizador;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        // CRIAR COLONIA
+        // =================================
+        // 1. CRIAR O SISTEMA
+        // =================================
 
-        System.out.println("===== COLONIA =====");
+        Sistema sistema = new Sistema();
 
-        Colonia c1 = new Colonia("Nova Esperanca", "Marte");
-
-        System.out.println(c1);
+        System.out.println("===== SISTEMA =====");
 
 
-        // CRIAR HABITANTES
+        // =================================
+        // 2. CRIAR COLÓNIA
+        // =================================
 
-        System.out.println("\n===== HABITANTES =====");
+        Colonia colonia = new Colonia(
+            "Nova Esperança", "Marte"
+        );
+
+        sistema.adicionarColonia(colonia);
+
+        System.out.println("\n===== COLÓNIA =====");
+        System.out.println(colonia);
+
+
+        // =================================
+        // 3. CRIAR UTILIZADORES
+        // =================================
 
         Cientista ana = new Cientista(
-            "Ana Silva",
-            "ana@colonia.pt",
-            "Geologa",
-            "Geologia"
+            "Ana Silva", "ana@email.com",
+            "Cientista", "Biologia"
         );
 
         Engenheiro rui = new Engenheiro(
-            "Rui Costa",
-            "rui@colonia.pt",
-            "Mecanico",
-            "Robotica"
+            "Rui Costa", "rui@email.com",
+            "Engenheiro", "Robótica"
         );
 
         Explorador eva = new Explorador(
-            "Eva Lopes",
-            "eva@colonia.pt",
-            "Piloto",
-            "Cratera Norte"
+            "Eva Lopes", "eva@email.com",
+            "Exploradora", "Cratera Norte"
+        );
+
+        GestorColonia gestor = new GestorColonia(
+            "Carlos Santos", "carlos@email.com"
+        );
+
+        AdminColonia admin = new AdminColonia(
+            "Maria Lopes", "maria@email.com"
         );
 
 
-        // ADICIONAR HABITANTES A COLONIA
+        // =================================
+        // 4. REGISTAR UTILIZADORES
+        // =================================
 
-        System.out.println("\n===== ADICIONAR HABITANTES =====");
+        System.out.println("\n===== REGISTAR UTILIZADORES =====");
 
-        System.out.println(c1.adicionarHabitante(ana));
-        System.out.println(c1.adicionarHabitante(rui));
-        System.out.println(c1.adicionarHabitante(eva));
+        System.out.println(sistema.registarUtilizador(ana));
+        System.out.println(sistema.registarUtilizador(rui));
+        System.out.println(sistema.registarUtilizador(eva));
+        System.out.println(sistema.registarUtilizador(gestor));
+        System.out.println(sistema.registarUtilizador(admin));
 
-        // Testar duplicação
-        System.out.println("Adicionar Ana novamente: " + c1.adicionarHabitante(ana));
+        // Testar email repetido
 
-        System.out.println(c1);
+        AdminColonia adminRepetido = new AdminColonia(
+            "Outro Admin", "ana@email.com"
+        );
 
-
-        // CONSULTAR HABITANTES
-
-        System.out.println("\n===== LISTA DE HABITANTES =====");
-
-        for (Habitante h : c1.getHabitantes()) {
-            System.out.println(
-                h.getIdHabitante() + " - " +
-                h.getNome() + " - " +
-                h.getProfissao()
-            );
-        }
+        System.out.println("Email repetido: "
+            + sistema.registarUtilizador(adminRepetido));
 
 
-        // CRIAR GESTOR
+        // =================================
+        // 5. ADICIONAR HABITANTES À COLÓNIA
+        // =================================
+
+        System.out.println("\n===== HABITANTES =====");
+
+        colonia.adicionarHabitante(ana);
+        colonia.adicionarHabitante(rui);
+        colonia.adicionarHabitante(eva);
+
+        System.out.println(colonia);
+
+
+        // =================================
+        // 6. ASSOCIAR GESTOR À COLÓNIA
+        // =================================
 
         System.out.println("\n===== GESTOR =====");
 
-        GestorColonia gil = new GestorColonia(
-            "Gil Gestor",
-            "gil@colonia.pt"
+        colonia.adicionarGestor(gestor);
+
+        System.out.println("Gestor: " + gestor.getNome());
+
+        System.out.println("Missões supervisionadas: "
+            + gestor.calcularMissoesSupervisionadas());
+
+
+        // =================================
+        // 7. CRIAR MISSÃO
+        // =================================
+
+        System.out.println("\n===== MISSÃO =====");
+
+        Missao missao = new Missao(
+            "Exploração da Cratera",
+            "Recolher amostras de solo",
+            gestor
         );
 
-        gil.setColonia(c1);
+        colonia.adicionarMissao(missao);
 
-        System.out.println("Gestor: " + gil.getNome());
-        System.out.println("Colonia: " + gil.getColonia().getNome());
+        missao.adicionarParticipante(ana);
+        missao.adicionarParticipante(rui);
+        missao.adicionarParticipante(eva);
 
-
-        // CRIAR ADMINISTRADOR
-
-        System.out.println("\n===== ADMINISTRADOR =====");
-
-        AdminColonia admin = new AdminColonia(
-            "AdministradorJoao",
-            "admin@colonia.pt"
-        );
-
-        System.out.println("Admin #" + admin.getIdAdmin() +" - " + admin.getNome());
+        System.out.println(missao);
 
 
-        // CRIAR MISSAO
+        // =================================
+        // 8. ALTERAR ESTADO DA MISSÃO
+        // =================================
 
-        System.out.println("\n===== MISSAO =====");
+        missao.alterarEstado(EstadoMissao.EM_CURSO);
 
-        Missao m = new Missao(
-            "Exploracao Cratera Norte",
-            "Recolher amostras do solo",
-            gil);
-
-        c1.adicionarMissao(m);
-        System.out.println(m);
+        System.out.println("\nEstado da missão: "
+            + missao.getEstado());
 
 
-        // ADICIONAR PARTICIPANTES
-
-        System.out.println("\n===== EQUIPA DA MISSAO =====");
-
-        System.out.println("Adicionar Ana: " + m.adicionarParticipante(ana));
-        System.out.println("Adicionar Eva: " + m.adicionarParticipante(eva));
-
-        // Testar duplicação
-        System.out.println("Adicionar Ana novamente: " + m.adicionarParticipante(ana));
-
-        for (Habitante h : m.getEquipaParticipante()) {
-            System.out.println(h.getNome());
-        }
-
-
-        // ALTERAR ESTADO DA MISSAO
-
-        System.out.println("\n===== ESTADO DA MISSAO =====");
-
-        m.alterarEstado(EstadoMissao.EM_CURSO);
-
-        System.out.println("Estado: " + m.getEstado());
-
-
-        // REGISTAR DESCOBERTA
+        // =================================
+        // 9. REGISTAR DESCOBERTA
+        // =================================
 
         System.out.println("\n===== DESCOBERTA =====");
 
-        Descoberta d = new Descoberta(m,ana,
-            "Recurso natural",
-            LocalDate.of(2026, 11, 21),
-            "Gelo subterraneo encontrado na cratera"
+        Descoberta descoberta = new Descoberta(
+            missao,
+            ana,
+            "Biológica",
+            LocalDate.now(),
+            "Possíveis vestígios de vida microbiana"
         );
 
-        System.out.println(
-            "Adicionar descoberta: " + m.adicionarDescoberta(d)
-        );
+        missao.adicionarDescoberta(descoberta);
 
-        System.out.println(d);
+        System.out.println(descoberta);
 
 
-        // CONCLUIR MISSAO
+        // =================================
+        // 10. CONCLUIR MISSÃO
+        // =================================
 
-        System.out.println("\n===== CONCLUIR MISSAO =====");
+        missao.alterarEstado(EstadoMissao.CONCLUIDA);
 
-        m.alterarEstado(EstadoMissao.CONCLUIDA);
+        System.out.println("\n===== ESTATÍSTICAS =====");
 
-        System.out.println("Estado: " + m.getEstado());
+        System.out.println("Missões concluídas na colónia: "
+            + colonia.calcularMissoesConcluidas());
+
+        System.out.println("Missões concluídas pela Ana: "
+            + ana.calcularNumeroMissoes());
+
+        System.out.println("Descobertas registadas pela Ana: "
+            + ana.calcularNumeroDescobertas());
+
+        System.out.println("Missões supervisionadas pelo gestor: "
+            + gestor.calcularMissoesSupervisionadas());
 
 
-        // CONSULTAR ESTATISTICAS
+        // =================================
+        // 11. PROCURAR UTILIZADOR
+        // =================================
 
-        System.out.println("\n===== ESTATISTICAS =====");
+        System.out.println("\n===== PESQUISA =====");
 
-        System.out.println("Missoes realizadas por Ana: " + ana.calcularNumeroMissoes());
-        System.out.println("Descobertas de Ana: " + ana.calcularNumeroDescobertas());
-        System.out.println( "Missoes supervisionadas por Gil: " +gil.calcularMissoesSupervisionadas());
-        System.out.println("Missoes concluidas na colonia: " +c1.calcularMissoesConcluidas());
+        Utilizador encontrado =
+            sistema.procurarUtilizadorPorEmail("ana@email.com");
+
+        if (encontrado != null) {
+            System.out.println("Utilizador encontrado: "
+                + encontrado.getNome());
+        } else {
+            System.out.println("Utilizador não encontrado.");
+        }
 
 
-        // TESTAR RELACAO ENTRE HABITANTE E COLONIA
+        // =================================
+        // 12. REMOVER UTILIZADOR
+        // =================================
 
-        System.out.println("\n===== RELACOES =====");
+        System.out.println("\n===== REMOÇÃO =====");
 
-        System.out.println("Colonia da Ana: " + ana.getColonia().getNome());
-        System.out.println( "Missoes da Ana: " + ana.getMissoes().size());
-System.out.println("Missoes da colonia: " + c1.getMissoes().size());
+        System.out.println("Remover administrador: "
+            + sistema.removerUtilizador("maria@email.com"));
+
+        System.out.println("Remover novamente: "
+            + sistema.removerUtilizador("maria@email.com"));
+
+
+        // =================================
+        // 13. LISTAR COLÓNIAS
+        // =================================
+
+        System.out.println("\n===== TODAS AS COLÓNIAS =====");
+
+        for (Colonia c : sistema.getColonias()) {
+            System.out.println(c);
+        }
+
+
+        // =================================
+        // 14. GUARDAR SISTEMA
+        // =================================
+
+        System.out.println("\n===== PERSISTÊNCIA =====");
+
+        try {
+
+            Persistencia.guardarSistema(sistema, "sistema.dat");
+
+            System.out.println("Sistema guardado com sucesso!");
+
+
+            // =================================
+            // 15. CARREGAR SISTEMA
+            // =================================
+
+            Sistema sistemaCarregado =
+                Persistencia.carregarSistema("sistema.dat");
+
+            System.out.println("Sistema carregado com sucesso!");
+
+
+            // =================================
+            // 16. VERIFICAR DADOS RECUPERADOS
+            // =================================
+
+            System.out.println("\n===== DADOS RECUPERADOS =====");
+
+            for (Colonia coloniaCarregada :
+                    sistemaCarregado.getColonias()) {
+
+                System.out.println(coloniaCarregada);
+            }
+
+            Utilizador utilizadorCarregado =
+                sistemaCarregado.procurarUtilizadorPorEmail(
+                    "ana@email.com"
+                );
+
+            if (utilizadorCarregado != null) {
+                System.out.println(
+                    "Utilizador recuperado: "
+                    + utilizadorCarregado.getNome()
+                );
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                "Erro na persistência: " + e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
+
+        System.out.println("\n===== FIM DOS TESTES =====");
     }
 }
