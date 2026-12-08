@@ -1,7 +1,8 @@
 package backend;
 import java.time.LocalDate;
+import java.io.Serializable;
 
-public class Descoberta {
+public class Descoberta implements Serializable{
 
     private static int totalIdDescoberta = 0;
     private int idDescoberta;

@@ -1,8 +1,8 @@
 package backend;
 import java.util.ArrayList;
 import java.util.List;
-
-public class Missao {
+import java.io.Serializable;
+public class Missao implements Serializable{
 
     private static int totalIdMissao = 0;
     private int idMissao;

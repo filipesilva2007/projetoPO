@@ -33,17 +33,16 @@ public class GestorColonia extends Utilizador {
     // Estatísticas
 
     public int calcularMissoesSupervisionadas() {
-
-        if (colonia == null) {
-            return 0;
-        }
-        int total = 0;
-
-        for (Missao missao : colonia.getMissoes()) {
-            if (missao.getGestorResponsavel().equals(this)) {
-                total++;
-            }
-        }
-        return total;
+    if (colonia == null) {
+        return 0;
     }
+    int total = 0;
+    for (Missao missao : colonia.getMissoes()) {
+        if (missao.getGestorResponsavel() != null &&
+            missao.getGestorResponsavel().equals(this)) {
+            total++;
+        }
+    }
+    return total;
+}
 }

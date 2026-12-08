@@ -1,16 +1,22 @@
+
 package backend;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
-public class Colonia {
+public class Colonia implements Serializable {
 
     private static int totalId = 0;
     private int id;
     private String nome;
     private String planeta;
+
     private List<Habitante> habitantes;
+    private List<GestorColonia> gestores;
     private List<Missao> missoes;
+
+    // Construtor
 
     public Colonia(String nome, String planeta) {
 
@@ -18,7 +24,9 @@ public class Colonia {
         this.id = totalId;
         this.nome = nome;
         this.planeta = planeta;
+
         habitantes = new ArrayList<>();
+        gestores = new ArrayList<>();
         missoes = new ArrayList<>();
     }
 
@@ -38,6 +46,10 @@ public class Colonia {
 
     public List<Habitante> getHabitantes() {
         return new ArrayList<>(habitantes);
+    }
+
+    public List<GestorColonia> getGestores() {
+        return new ArrayList<>(gestores);
     }
 
     public List<Missao> getMissoes() {
@@ -72,6 +84,7 @@ public class Colonia {
 
         habitantes.add(habitante);
         habitante.setColonia(this);
+
         return true;
     }
 
@@ -83,6 +96,37 @@ public class Colonia {
 
         habitantes.remove(habitante);
         habitante.setColonia(null);
+
+        return true;
+    }
+
+    // Gestão de gestores
+
+    public boolean adicionarGestor(GestorColonia gestor) {
+
+        if (gestor == null || gestores.contains(gestor)) {
+            return false;
+        }
+
+        if (gestor.getColonia() != null) {
+            return false;
+        }
+
+        gestores.add(gestor);
+        gestor.setColonia(this);
+
+        return true;
+    }
+
+    public boolean removerGestor(GestorColonia gestor) {
+
+        if (gestor == null || !gestores.contains(gestor)) {
+            return false;
+        }
+
+        gestores.remove(gestor);
+        gestor.setColonia(null);
+
         return true;
     }
 
@@ -95,6 +139,7 @@ public class Colonia {
         }
 
         missoes.add(missao);
+
         return true;
     }
 
@@ -105,6 +150,7 @@ public class Colonia {
         }
 
         missoes.remove(missao);
+
         return true;
     }
 
@@ -113,21 +159,27 @@ public class Colonia {
     public int calcularMissoesConcluidas() {
 
         int total = 0;
+
         for (Missao missao : missoes) {
+
             if (missao.getEstado() == EstadoMissao.CONCLUIDA) {
                 total++;
             }
         }
+
         return total;
     }
 
+    // ToString
 
     @Override
     public String toString() {
+
         return "Colónia [ID=" + id +
                 ", Nome=" + nome +
                 ", Planeta=" + planeta +
                 ", Habitantes=" + habitantes.size() +
+                ", Gestores=" + gestores.size() +
                 ", Missões=" + missoes.size() +
                 ", Missões Concluídas=" + calcularMissoesConcluidas() + "]";
     }
