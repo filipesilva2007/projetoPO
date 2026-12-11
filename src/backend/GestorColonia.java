@@ -16,18 +16,26 @@ public class GestorColonia extends Utilizador {
 
     // Getters
 
-    public int getIdGestor() {
+    public int getIdGestor(){
         return idGestor;
     }
 
-    public Colonia getColonia() {
+    public Colonia getColonia(){
         return colonia;
+    }
+
+    static int getTotalIdGestor(){
+        return totalIdGestor;
     }
 
     // Setters
 
     public void setColonia(Colonia colonia) {
         this.colonia = colonia;
+    }
+
+    static void setTotalIdGestor(int totalIdGestor) {
+        GestorColonia.totalIdGestor = totalIdGestor;
     }
 
     // Estatísticas

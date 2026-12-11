@@ -21,23 +21,25 @@ public abstract class Habitante extends Utilizador {
 
     // Getters
 
-    public int getIdHabitante() {
+    public int getIdHabitante(){
         return idHabitante;
     }
 
-    public String getProfissao() {
+    public String getProfissao(){
         return profissao;
     }
 
-    public Colonia getColonia() {
+    public Colonia getColonia(){
         return colonia;
     }
 
-    public List<Missao> getMissoes() {
+    public List<Missao> getMissoes(){
         return new ArrayList<>(missoes);
     }
-
     // Setters
+    static int getTotalIdHabitante(){
+    return totalIdHabitante;
+    }
 
     public void setProfissao(String profissao) {
         this.profissao = profissao;
@@ -45,6 +47,10 @@ public abstract class Habitante extends Utilizador {
 
     public void setColonia(Colonia colonia) {
         this.colonia = colonia;
+    }
+    
+    static void setTotalIdHabitante(int totalIdHabitante) {
+    Habitante.totalIdHabitante = totalIdHabitante;
     }
 
     // Gestão de missões

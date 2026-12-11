@@ -11,7 +11,6 @@ import backend.Engenheiro;
 import backend.EstadoMissao;
 import backend.Explorador;
 import backend.GestorColonia;
-import backend.Habitante;
 import backend.Missao;
 import backend.Persistencia;
 import backend.Sistema;
@@ -234,7 +233,7 @@ public class Main {
 
 
         // =================================
-        // 14. GUARDAR SISTEMA
+        // 14. GUARDAR E CARREGAR SISTEMA
         // =================================
 
         System.out.println("\n===== PERSISTÊNCIA =====");
@@ -245,11 +244,6 @@ public class Main {
 
             System.out.println("Sistema guardado com sucesso!");
 
-
-            // =================================
-            // 15. CARREGAR SISTEMA
-            // =================================
-
             Sistema sistemaCarregado =
                 Persistencia.carregarSistema("sistema.dat");
 
@@ -257,10 +251,12 @@ public class Main {
 
 
             // =================================
-            // 16. VERIFICAR DADOS RECUPERADOS
+            // 15. VERIFICAR DADOS RECUPERADOS
             // =================================
 
             System.out.println("\n===== DADOS RECUPERADOS =====");
+
+            // Verificar colónias recuperadas
 
             for (Colonia coloniaCarregada :
                     sistemaCarregado.getColonias()) {
@@ -268,17 +264,94 @@ public class Main {
                 System.out.println(coloniaCarregada);
             }
 
+            // Verificar utilizador recuperado
+
             Utilizador utilizadorCarregado =
                 sistemaCarregado.procurarUtilizadorPorEmail(
                     "ana@email.com"
                 );
 
             if (utilizadorCarregado != null) {
-                System.out.println(
-                    "Utilizador recuperado: "
-                    + utilizadorCarregado.getNome()
-                );
+                System.out.println("Utilizador recuperado: "
+                    + utilizadorCarregado.getNome());
             }
+
+
+            // =================================
+            // 16. TESTAR PERSISTÊNCIA DOS IDs
+            // =================================
+
+            System.out.println("\n===== TESTE DOS CONTADORES DE IDs =====");
+
+            // Criar uma nova colónia
+
+            Colonia novaColonia = new Colonia(
+                "Nova Colónia", "Júpiter"
+            );
+
+            System.out.println("Novo ID da colónia: "
+                + novaColonia.getId());
+
+
+            // Criar um novo habitante
+
+            Explorador novoHabitante = new Explorador(
+                "Pedro Costa",
+                "pedro@email.com",
+                "Explorador",
+                "Cratera Sul"
+            );
+
+            System.out.println("Novo ID do habitante: "
+                + novoHabitante.getIdHabitante());
+
+
+            // Criar um novo gestor
+
+            GestorColonia novoGestor = new GestorColonia(
+                "João Silva",
+                "joao@email.com"
+            );
+
+            System.out.println("Novo ID do gestor: "
+                + novoGestor.getIdGestor());
+
+
+            // Criar um novo administrador
+
+            AdminColonia novoAdmin = new AdminColonia(
+                "Maria Costa",
+                "maria@email.com"
+            );
+
+            System.out.println("Novo ID do administrador: "
+                + novoAdmin.getIdAdmin());
+
+
+            // Criar uma nova missão
+
+            Missao novaMissao = new Missao(
+                "Nova Missão",
+                "Testar a persistência dos IDs",
+                novoGestor
+            );
+
+            System.out.println("Novo ID da missão: "
+                + novaMissao.getIdMissao());
+
+
+            // Criar uma nova descoberta
+
+            Descoberta novaDescoberta = new Descoberta(
+                novaMissao,
+                novoHabitante,
+                "Científica",
+                LocalDate.now(),
+                "Descoberta de teste"
+            );
+
+            System.out.println("Novo ID da descoberta: "
+                + novaDescoberta.getIdDescoberta());
 
         } catch (Exception e) {
 

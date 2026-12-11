@@ -32,30 +32,33 @@ public class Colonia implements Serializable {
 
     // Getters
 
-    public int getId() {
+    public int getId(){
         return id;
     }
 
-    public String getNome() {
+    public String getNome(){
         return nome;
     }
 
-    public String getPlaneta() {
+    public String getPlaneta(){
         return planeta;
     }
 
-    public List<Habitante> getHabitantes() {
+    public List<Habitante> getHabitantes(){
         return new ArrayList<>(habitantes);
     }
 
-    public List<GestorColonia> getGestores() {
+    public List<GestorColonia> getGestores(){
         return new ArrayList<>(gestores);
     }
 
-    public List<Missao> getMissoes() {
+    public List<Missao> getMissoes(){
         return new ArrayList<>(missoes);
     }
 
+    static int getTotalId(){
+    return totalId;
+    }
     // Setters
 
     public void setNome(String nome) {
@@ -64,6 +67,10 @@ public class Colonia implements Serializable {
 
     public void setPlaneta(String planeta) {
         this.planeta = planeta;
+    }
+    
+    static void setTotalId(int totalId){
+    Colonia.totalId = totalId;
     }
 
     // Gestão de habitantes

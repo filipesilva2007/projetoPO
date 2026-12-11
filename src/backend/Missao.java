@@ -33,37 +33,44 @@ public class Missao implements Serializable{
         return idMissao;
     }
 
-    public String getDesignacao() {
+    public String getDesignacao(){
         return designacao;
     }
 
-    public String getObjetivo() {
+    public String getObjetivo(){
         return objetivo;
     }
 
-    public List<Habitante> getEquipaParticipante() {
+    public List<Habitante> getEquipaParticipante(){
         return new ArrayList<>(equipaParticipante);
     }
 
-    public List<Descoberta> getDescobertas() {
+    public List<Descoberta> getDescobertas(){
         return new ArrayList<>(descobertas);
     }
 
-    public GestorColonia getGestorResponsavel() {
+    public GestorColonia getGestorResponsavel(){
         return gestorResponsavel;
     }
 
-    public EstadoMissao getEstado() {
+    public EstadoMissao getEstado(){
         return estado;
+    }
+
+    static int getTotalIdMissao(){
+        return totalIdMissao;
     }
 
     // Setters
 
-    public void setDesignacao(String designacao) {
+    static void setTotalIdMissao(int totalIdMissao){
+        Missao.totalIdMissao = totalIdMissao;
+    }
+    public void setDesignacao(String designacao){
         this.designacao = designacao;
     }
 
-    public void setObjetivo(String objetivo) {
+    public void setObjetivo(String objetivo){
         this.objetivo = objetivo;
     }
 

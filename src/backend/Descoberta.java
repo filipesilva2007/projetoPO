@@ -51,10 +51,14 @@ public class Descoberta implements Serializable{
         return descricao;
     }
 
+    static int getTotalIdDescoberta() {
+        return totalIdDescoberta;
+    }
+
     // Setters
 
-    public void setTipoDescoberta(String tipoDescoberta) {
-        this.tipoDescoberta = tipoDescoberta;
+    static void setTotalIdDescoberta(int totalIdDescoberta) {
+    Descoberta.totalIdDescoberta = totalIdDescoberta;
     }
 
     public void setDescricao(String descricao) {

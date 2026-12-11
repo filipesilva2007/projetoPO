@@ -13,4 +13,12 @@ public class AdminColonia extends Utilizador {
     public int getIdAdmin(){
         return idAdmin;
     }
+    static int getTotalIdAdmin(){
+        return totalIdAdmin;
+    }
+
+    //setter
+    static void setTotalIdAdmin(int totalIdAdmin){
+        AdminColonia.totalIdAdmin = totalIdAdmin;
+    }
 }
