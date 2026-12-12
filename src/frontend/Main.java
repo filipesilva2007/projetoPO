@@ -48,28 +48,27 @@ public class Main {
         // =================================
 
         Cientista ana = new Cientista(
-            "Ana Silva", "ana@email.com",
-            "Cientista", "Biologia"
-        );
+    "Ana Silva", "ana@email.com",
+    "ana123", "Cientista", "Biologia"
+);
 
-        Engenheiro rui = new Engenheiro(
-            "Rui Costa", "rui@email.com",
-            "Engenheiro", "Robótica"
-        );
+Engenheiro rui = new Engenheiro(
+    "Rui Costa", "rui@email.com",
+    "rui123", "Engenheiro", "Robótica"
+);
 
-        Explorador eva = new Explorador(
-            "Eva Lopes", "eva@email.com",
-            "Exploradora", "Cratera Norte"
-        );
+Explorador eva = new Explorador(
+    "Eva Lopes", "eva@email.com",
+    "eva123", "Exploradora", "Cratera Norte"
+);
 
-        GestorColonia gestor = new GestorColonia(
-            "Carlos Santos", "carlos@email.com"
-        );
+GestorColonia gestor = new GestorColonia(
+    "Carlos Santos", "carlos@email.com", "carlos123"
+);
 
-        AdminColonia admin = new AdminColonia(
-            "Maria Lopes", "maria@email.com"
-        );
-
+AdminColonia admin = new AdminColonia(
+    "Maria Lopes", "maria@email.com", "maria123"
+);
 
         // =================================
         // 4. REGISTAR UTILIZADORES
@@ -85,14 +84,21 @@ public class Main {
 
         // Testar email repetido
 
-        AdminColonia adminRepetido = new AdminColonia(
-            "Outro Admin", "ana@email.com"
-        );
+        AdminColonia adminRepetido = new AdminColonia("Outro Admin", "ana@email.com", "outro123");
 
-        System.out.println("Email repetido: "
-            + sistema.registarUtilizador(adminRepetido));
+        System.out.println("Email repetido: "+ sistema.registarUtilizador(adminRepetido));
 
 
+        System.out.println("\n===== TESTE DE PALAVRAS-PASSE =====");
+
+System.out.println("Ana - password correta: "
+    + ana.verificarPassword("ana123"));
+
+System.out.println("Ana - password incorreta: "
+    + ana.verificarPassword("errada"));
+
+System.out.println("Gestor - password correta: "
+    + gestor.verificarPassword("carlos123"));
         // =================================
         // 5. ADICIONAR HABITANTES À COLÓNIA
         // =================================
@@ -296,33 +302,24 @@ public class Main {
             // Criar um novo habitante
 
             Explorador novoHabitante = new Explorador(
-                "Pedro Costa",
-                "pedro@email.com",
-                "Explorador",
-                "Cratera Sul"
-            );
+    "Pedro Costa",
+    "pedro@email.com",
+    "pedro123",
+    "Explorador",
+    "Cratera Sul"
+);
 
-            System.out.println("Novo ID do habitante: "
-                + novoHabitante.getIdHabitante());
+GestorColonia novoGestor = new GestorColonia(
+    "João Silva",
+    "joao@email.com",
+    "joao123"
+);
 
-
-            // Criar um novo gestor
-
-            GestorColonia novoGestor = new GestorColonia(
-                "João Silva",
-                "joao@email.com"
-            );
-
-            System.out.println("Novo ID do gestor: "
-                + novoGestor.getIdGestor());
-
-
-            // Criar um novo administrador
-
-            AdminColonia novoAdmin = new AdminColonia(
-                "Maria Costa",
-                "maria@email.com"
-            );
+AdminColonia novoAdmin = new AdminColonia(
+    "Maria Costa",
+    "maria@email.com",
+    "maria123"
+);
 
             System.out.println("Novo ID do administrador: "
                 + novoAdmin.getIdAdmin());

@@ -8,8 +8,8 @@ public class GestorColonia extends Utilizador {
     private int idGestor;
     private Colonia colonia;
 
-    public GestorColonia(String nome, String email) {
-        super(nome, email);
+    public GestorColonia(String nome, String email, String password) {
+        super(nome, email, password);
         totalIdGestor++;
         this.idGestor = totalIdGestor;
     }

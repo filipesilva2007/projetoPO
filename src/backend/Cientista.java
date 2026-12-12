@@ -2,8 +2,8 @@ package backend;
 public class Cientista extends Habitante{
     private String areaCientifica;
     
-    public Cientista(String nome, String email, String profissao, String areaCientifica){
-        super(nome, email, profissao);
+    public Cientista(String nome, String email, String password, String profissao, String areaCientifica){
+        super(nome, email, password, profissao);
         this.areaCientifica=areaCientifica;
     }
     

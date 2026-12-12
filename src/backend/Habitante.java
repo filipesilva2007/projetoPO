@@ -11,8 +11,8 @@ public abstract class Habitante extends Utilizador {
     private Colonia colonia;
     private List<Missao> missoes;
 
-    public Habitante(String nome, String email, String profissao) {
-        super(nome, email);
+    public Habitante(String nome, String email, String password, String profissao) {
+        super(nome, email, password);
         totalIdHabitante++;
         this.idHabitante = totalIdHabitante;
         this.profissao = profissao;

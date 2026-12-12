@@ -3,8 +3,8 @@ public class AdminColonia extends Utilizador {
     private static int totalIdAdmin=0;// id unico de admin
 	private int idAdmin;
     
-    public AdminColonia(String nome, String email){
-        super(nome, email);
+    public AdminColonia(String nome, String email, String password){
+        super(nome, email, password);
         totalIdAdmin++;
         this.idAdmin=totalIdAdmin;
     }

@@ -1,34 +1,48 @@
+
 package backend;
 
 import java.io.Serializable;
 
-public abstract class Utilizador implements Serializable{
-    
+public abstract class Utilizador implements Serializable {
+
     private String nome;
     private String email;
-    
-    public Utilizador(String nome, String email){
-        
-        this.nome=nome;
-        this.email=email;
+    private String password;
+
+    public Utilizador(String nome, String email, String password) {
+
+        this.nome = nome;
+        this.email = email;
+        this.password = password;
     }
-    
-    //getters
-    public String getNome(){
+
+    // Getters
+
+    public String getNome() {
         return nome;
     }
 
-    public String getEmail(){
+    public String getEmail() {
         return email;
     }
-    
-    //setters
-    
-    public void setNome(String nome){
+
+    // Setters
+
+    public void setNome(String nome) {
         this.nome = nome;
     }
 
-    public void setEmail(String email){
+    public void setEmail(String email) {
         this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    // Verificar palavra-passe
+
+    public boolean verificarPassword(String password) {
+        return this.password != null && this.password.equals(password);
     }
 }

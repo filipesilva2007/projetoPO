@@ -2,8 +2,8 @@ package backend;
 public class Explorador extends Habitante{
     private String localDeExploracao;
     
-    public Explorador(String nome, String email, String profissao, String localDeExploracao){
-        super(nome, email, profissao);
+    public Explorador(String nome, String email, String password, String profissao, String localDeExploracao){
+        super(nome, email, password, profissao);
         this.localDeExploracao=localDeExploracao;
     }
     
