@@ -1,364 +1,331 @@
 
 package frontend;
 
-import java.time.LocalDate;
+import java.util.Scanner;
 
 import backend.AdminColonia;
 import backend.Cientista;
-import backend.Colonia;
-import backend.Descoberta;
 import backend.Engenheiro;
-import backend.EstadoMissao;
 import backend.Explorador;
 import backend.GestorColonia;
-import backend.Missao;
+import backend.Habitante;
 import backend.Persistencia;
 import backend.Sistema;
 import backend.Utilizador;
 
 public class Main {
 
+    private static Scanner teclado = new Scanner(System.in);
+    private static Sistema sistema;
+
     public static void main(String[] args) {
 
-        // =================================
-        // 1. CRIAR O SISTEMA
-        // =================================
+        carregarSistema();
 
-        Sistema sistema = new Sistema();
+        int opcao;
 
-        System.out.println("===== SISTEMA =====");
+        do {
+            System.out.println("\n===== SISTEMA DE COLONIAS ESPACIAIS =====");
 
+            if (!existeAdministrador()) {
 
-        // =================================
-        // 2. CRIAR COLÓNIA
-        // =================================
+                System.out.println("Ainda nao existe administrador.");
+                System.out.println("1 - Criar primeiro administrador");
+                System.out.println("0 - Sair");
 
-        Colonia colonia = new Colonia(
-            "Nova Esperança", "Marte"
-        );
+            } else {
 
-        sistema.adicionarColonia(colonia);
+                System.out.println("1 - Iniciar sessao");
+                System.out.println("2 - Criar conta de habitante");
+                System.out.println("3 - Criar conta de gestor");
+                System.out.println("0 - Sair");
+            }
 
-        System.out.println("\n===== COLÓNIA =====");
-        System.out.println(colonia);
+            System.out.print("Opcao: ");
+            opcao = Integer.parseInt(teclado.nextLine());
 
+            if (!existeAdministrador()) {
 
-        // =================================
-        // 3. CRIAR UTILIZADORES
-        // =================================
+                switch (opcao) {
+                    case 1:
+                        criarPrimeiroAdministrador();
+                        break;
 
-        Cientista ana = new Cientista(
-    "Ana Silva", "ana@email.com",
-    "ana123", "Cientista", "Biologia"
-);
+                    case 0:
+                        guardarSistema();
+                        System.out.println("A sair do sistema...");
+                        break;
 
-Engenheiro rui = new Engenheiro(
-    "Rui Costa", "rui@email.com",
-    "rui123", "Engenheiro", "Robótica"
-);
+                    default:
+                        System.out.println("Opcao invalida!");
+                }
 
-Explorador eva = new Explorador(
-    "Eva Lopes", "eva@email.com",
-    "eva123", "Exploradora", "Cratera Norte"
-);
+            } else {
 
-GestorColonia gestor = new GestorColonia(
-    "Carlos Santos", "carlos@email.com", "carlos123"
-);
+                switch (opcao) {
+                    case 1:
+                        iniciarSessao();
+                        break;
 
-AdminColonia admin = new AdminColonia(
-    "Maria Lopes", "maria@email.com", "maria123"
-);
+                    case 2:
+                        criarContaHabitante();
+                        break;
 
-        // =================================
-        // 4. REGISTAR UTILIZADORES
-        // =================================
+                    case 3:
+                        criarContaGestor();
+                        break;
 
-        System.out.println("\n===== REGISTAR UTILIZADORES =====");
+                    case 0:
+                        guardarSistema();
+                        System.out.println("A sair do sistema...");
+                        break;
 
-        System.out.println(sistema.registarUtilizador(ana));
-        System.out.println(sistema.registarUtilizador(rui));
-        System.out.println(sistema.registarUtilizador(eva));
-        System.out.println(sistema.registarUtilizador(gestor));
-        System.out.println(sistema.registarUtilizador(admin));
+                    default:
+                        System.out.println("Opcao invalida!");
+                }
+            }
 
-        // Testar email repetido
+        } while (opcao != 0);
 
-        AdminColonia adminRepetido = new AdminColonia("Outro Admin", "ana@email.com", "outro123");
+        teclado.close();
+    }
 
-        System.out.println("Email repetido: "+ sistema.registarUtilizador(adminRepetido));
-
-
-        System.out.println("\n===== TESTE DE PALAVRAS-PASSE =====");
-
-System.out.println("Ana - password correta: "
-    + ana.verificarPassword("ana123"));
-
-System.out.println("Ana - password incorreta: "
-    + ana.verificarPassword("errada"));
-
-System.out.println("Gestor - password correta: "
-    + gestor.verificarPassword("carlos123"));
-        // =================================
-        // 5. ADICIONAR HABITANTES À COLÓNIA
-        // =================================
-
-        System.out.println("\n===== HABITANTES =====");
-
-        colonia.adicionarHabitante(ana);
-        colonia.adicionarHabitante(rui);
-        colonia.adicionarHabitante(eva);
-
-        System.out.println(colonia);
-
-
-        // =================================
-        // 6. ASSOCIAR GESTOR À COLÓNIA
-        // =================================
-
-        System.out.println("\n===== GESTOR =====");
-
-        colonia.adicionarGestor(gestor);
-
-        System.out.println("Gestor: " + gestor.getNome());
-
-        System.out.println("Missões supervisionadas: "
-            + gestor.calcularMissoesSupervisionadas());
-
-
-        // =================================
-        // 7. CRIAR MISSÃO
-        // =================================
-
-        System.out.println("\n===== MISSÃO =====");
-
-        Missao missao = new Missao(
-            "Exploração da Cratera",
-            "Recolher amostras de solo",
-            gestor
-        );
-
-        colonia.adicionarMissao(missao);
-
-        missao.adicionarParticipante(ana);
-        missao.adicionarParticipante(rui);
-        missao.adicionarParticipante(eva);
-
-        System.out.println(missao);
-
-
-        // =================================
-        // 8. ALTERAR ESTADO DA MISSÃO
-        // =================================
-
-        missao.alterarEstado(EstadoMissao.EM_CURSO);
-
-        System.out.println("\nEstado da missão: "
-            + missao.getEstado());
-
-
-        // =================================
-        // 9. REGISTAR DESCOBERTA
-        // =================================
-
-        System.out.println("\n===== DESCOBERTA =====");
-
-        Descoberta descoberta = new Descoberta(
-            missao,
-            ana,
-            "Biológica",
-            LocalDate.now(),
-            "Possíveis vestígios de vida microbiana"
-        );
-
-        missao.adicionarDescoberta(descoberta);
-
-        System.out.println(descoberta);
-
-
-        // =================================
-        // 10. CONCLUIR MISSÃO
-        // =================================
-
-        missao.alterarEstado(EstadoMissao.CONCLUIDA);
-
-        System.out.println("\n===== ESTATÍSTICAS =====");
-
-        System.out.println("Missões concluídas na colónia: "
-            + colonia.calcularMissoesConcluidas());
-
-        System.out.println("Missões concluídas pela Ana: "
-            + ana.calcularNumeroMissoes());
-
-        System.out.println("Descobertas registadas pela Ana: "
-            + ana.calcularNumeroDescobertas());
-
-        System.out.println("Missões supervisionadas pelo gestor: "
-            + gestor.calcularMissoesSupervisionadas());
-
-
-        // =================================
-        // 11. PROCURAR UTILIZADOR
-        // =================================
-
-        System.out.println("\n===== PESQUISA =====");
-
-        Utilizador encontrado =
-            sistema.procurarUtilizadorPorEmail("ana@email.com");
-
-        if (encontrado != null) {
-            System.out.println("Utilizador encontrado: "
-                + encontrado.getNome());
-        } else {
-            System.out.println("Utilizador não encontrado.");
-        }
-
-
-        // =================================
-        // 12. REMOVER UTILIZADOR
-        // =================================
-
-        System.out.println("\n===== REMOÇÃO =====");
-
-        System.out.println("Remover administrador: "
-            + sistema.removerUtilizador("maria@email.com"));
-
-        System.out.println("Remover novamente: "
-            + sistema.removerUtilizador("maria@email.com"));
-
-
-        // =================================
-        // 13. LISTAR COLÓNIAS
-        // =================================
-
-        System.out.println("\n===== TODAS AS COLÓNIAS =====");
-
-        for (Colonia c : sistema.getColonias()) {
-            System.out.println(c);
-        }
-
-
-        // =================================
-        // 14. GUARDAR E CARREGAR SISTEMA
-        // =================================
-
-        System.out.println("\n===== PERSISTÊNCIA =====");
+    private static void carregarSistema() {
 
         try {
-
-            Persistencia.guardarSistema(sistema, "sistema.dat");
-
-            System.out.println("Sistema guardado com sucesso!");
-
-            Sistema sistemaCarregado =
-                Persistencia.carregarSistema("sistema.dat");
-
+            sistema = Persistencia.carregarSistema("sistema.dat");
             System.out.println("Sistema carregado com sucesso!");
 
+        } catch (Exception e) {
+            sistema = new Sistema();
+            System.out.println("Foi criado um novo sistema.");
+        }
+    }
 
-            // =================================
-            // 15. VERIFICAR DADOS RECUPERADOS
-            // =================================
+    private static void guardarSistema() {
 
-            System.out.println("\n===== DADOS RECUPERADOS =====");
-
-            // Verificar colónias recuperadas
-
-            for (Colonia coloniaCarregada :
-                    sistemaCarregado.getColonias()) {
-
-                System.out.println(coloniaCarregada);
-            }
-
-            // Verificar utilizador recuperado
-
-            Utilizador utilizadorCarregado =
-                sistemaCarregado.procurarUtilizadorPorEmail(
-                    "ana@email.com"
-                );
-
-            if (utilizadorCarregado != null) {
-                System.out.println("Utilizador recuperado: "
-                    + utilizadorCarregado.getNome());
-            }
-
-
-            // =================================
-            // 16. TESTAR PERSISTÊNCIA DOS IDs
-            // =================================
-
-            System.out.println("\n===== TESTE DOS CONTADORES DE IDs =====");
-
-            // Criar uma nova colónia
-
-            Colonia novaColonia = new Colonia(
-                "Nova Colónia", "Júpiter"
-            );
-
-            System.out.println("Novo ID da colónia: "
-                + novaColonia.getId());
-
-
-            // Criar um novo habitante
-
-            Explorador novoHabitante = new Explorador(
-    "Pedro Costa",
-    "pedro@email.com",
-    "pedro123",
-    "Explorador",
-    "Cratera Sul"
-);
-
-GestorColonia novoGestor = new GestorColonia(
-    "João Silva",
-    "joao@email.com",
-    "joao123"
-);
-
-AdminColonia novoAdmin = new AdminColonia(
-    "Maria Costa",
-    "maria@email.com",
-    "maria123"
-);
-
-            System.out.println("Novo ID do administrador: "
-                + novoAdmin.getIdAdmin());
-
-
-            // Criar uma nova missão
-
-            Missao novaMissao = new Missao(
-                "Nova Missão",
-                "Testar a persistência dos IDs",
-                novoGestor
-            );
-
-            System.out.println("Novo ID da missão: "
-                + novaMissao.getIdMissao());
-
-
-            // Criar uma nova descoberta
-
-            Descoberta novaDescoberta = new Descoberta(
-                novaMissao,
-                novoHabitante,
-                "Científica",
-                LocalDate.now(),
-                "Descoberta de teste"
-            );
-
-            System.out.println("Novo ID da descoberta: "
-                + novaDescoberta.getIdDescoberta());
+        try {
+            Persistencia.guardarSistema(sistema, "sistema.dat");
+            System.out.println("Dados guardados com sucesso!");
 
         } catch (Exception e) {
+            System.out.println("Erro ao guardar os dados: " + e.getMessage());
+        }
+    }
 
-            System.out.println(
-                "Erro na persistência: " + e.getMessage()
-            );
+    private static boolean existeAdministrador() {
 
-            e.printStackTrace();
+        for (Utilizador utilizador :
+                sistema.getListaUtilizadores().getUtilizadores()) {
+
+            if (utilizador instanceof AdminColonia) {
+                return true;
+            }
         }
 
-        System.out.println("\n===== FIM DOS TESTES =====");
+        return false;
     }
+
+    private static void criarPrimeiroAdministrador() {
+
+        System.out.println("\n===== CRIAR PRIMEIRO ADMINISTRADOR =====");
+
+        System.out.print("Nome completo: ");
+        String nome = teclado.nextLine();
+
+        System.out.print("Email: ");
+        String email = teclado.nextLine();
+
+        System.out.print("Password: ");
+        String password = teclado.nextLine();
+
+        AdminColonia admin =
+                new AdminColonia(nome, email, password);
+
+        if (sistema.registarUtilizador(admin)) {
+
+            System.out.println("Administrador criado com sucesso!");
+            guardarSistema();
+
+        } else {
+            System.out.println("Nao foi possivel criar o administrador.");
+        }
+    }
+
+    private static void criarContaHabitante() {
+
+        System.out.println("\n===== CRIAR CONTA DE HABITANTE =====");
+
+        System.out.print("Nome completo: ");
+        String nome = teclado.nextLine();
+
+        System.out.print("Email institucional: ");
+        String email = teclado.nextLine();
+
+        System.out.print("Password: ");
+        String password = teclado.nextLine();
+
+        System.out.println("\nEscolha a sua profissao:");
+        System.out.println("1 - Cientista");
+        System.out.println("2 - Engenheiro");
+        System.out.println("3 - Explorador");
+        System.out.print("Opcao: ");
+
+        int opcao = Integer.parseInt(teclado.nextLine());
+
+        Habitante habitante = null;
+
+        switch (opcao) {
+
+            case 1:
+                System.out.print("Area cientifica: ");
+                String area = teclado.nextLine();
+
+                habitante = new Cientista(
+                    nome, email, password, "Cientista", area
+                );
+                break;
+
+            case 2:
+                System.out.print("Especialidade tecnica: ");
+                String especialidade = teclado.nextLine();
+
+                habitante = new Engenheiro(
+                    nome, email, password, "Engenheiro", especialidade
+                );
+                break;
+
+            case 3:
+                System.out.print("Local de exploracao: ");
+                String local = teclado.nextLine();
+
+                habitante = new Explorador(
+                    nome, email, password, "Explorador", local
+                );
+                break;
+
+            default:
+                System.out.println("Opcao invalida!");
+                return;
+        }
+
+        if (sistema.registarUtilizador(habitante)) {
+
+            System.out.println("\nConta de habitante criada com sucesso!");
+            System.out.println("Ja pode iniciar sessao.");
+
+            guardarSistema();
+
+        } else {
+            System.out.println("Nao foi possivel criar a conta.");
+        }
+    }
+
+    private static void criarContaGestor() {
+
+        System.out.println("\n===== CRIAR CONTA DE GESTOR =====");
+
+        System.out.print("Nome completo: ");
+        String nome = teclado.nextLine();
+
+        System.out.print("Email: ");
+        String email = teclado.nextLine();
+
+        System.out.print("Password: ");
+        String password = teclado.nextLine();
+
+        GestorColonia gestor =
+                new GestorColonia(nome, email, password);
+
+        if (sistema.registarUtilizador(gestor)) {
+
+            System.out.println("\nConta de gestor criada com sucesso!");
+            System.out.println("Ja pode iniciar sessao.");
+            System.out.println("Aguarde que o administrador o associe a uma colonia.");
+
+            guardarSistema();
+
+        } else {
+            System.out.println("Nao foi possivel criar a conta.");
+        }
+    }
+
+    
+private static void iniciarSessao() {
+
+    System.out.println("\n===== INICIAR SESSAO =====");
+
+    System.out.print("Email: ");
+    String email = teclado.nextLine();
+
+    System.out.print("Password: ");
+    String password = teclado.nextLine();
+
+    Utilizador utilizador =
+            sistema.autenticarUtilizador(email, password);
+
+    if (utilizador == null) {
+        System.out.println("Email ou password incorretos!");
+        return;
+    }
+
+    System.out.println("\nBem-vindo, " + utilizador.getNome() + "!");
+
+    int opcao;
+
+    do {
+        System.out.println("\n===== MENU PRINCIPAL =====");
+        System.out.println("1 - Aceder ao meu menu");
+        System.out.println("2 - Editar os meus dados");
+        System.out.println("0 - Terminar sessao");
+        System.out.print("Opcao: ");
+
+        opcao = Leitura.lerInteiro(teclado);
+
+        switch (opcao) {
+
+            case 1:
+
+                if (utilizador instanceof AdminColonia) {
+
+                    MenuAdmin menu = new MenuAdmin(sistema, teclado);
+                    menu.mostrarMenu((AdminColonia) utilizador);
+
+                } else if (utilizador instanceof GestorColonia) {
+
+                    MenuGestor menu = new MenuGestor( teclado);
+                    menu.mostrarMenu((GestorColonia) utilizador);
+
+                } else if (utilizador instanceof Habitante) {
+
+                    MenuHabitante menu = new MenuHabitante(teclado);
+                    menu.mostrarMenu((Habitante) utilizador);
+                }
+
+                guardarSistema();
+                break;
+
+            case 2:
+
+                MenuUtilizador menuUtilizador =
+                        new MenuUtilizador(teclado);
+
+                menuUtilizador.editarDados(utilizador);
+
+                guardarSistema();
+                break;
+
+            case 0:
+                System.out.println("Sessao terminada.");
+                break;
+
+            default:
+                System.out.println("Opcao invalida!");
+        }
+
+    } while (opcao != 0);
+
+    guardarSistema();
+    }
+
 }
