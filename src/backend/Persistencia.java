@@ -16,23 +16,24 @@ public class Persistencia {
 
         DadosPersistencia dados = new DadosPersistencia(sistema);
 
-        ObjectOutputStream out =
-                new ObjectOutputStream(new FileOutputStream(caminho));
+        try (ObjectOutputStream out =
+                new ObjectOutputStream(new FileOutputStream(caminho))) {
 
-        out.writeObject(dados);
-        out.close();
+            out.writeObject(dados);
+        }
     }
 
     // Carregar o sistema e restaurar os contadores
     public static Sistema carregarSistema(String caminho)
             throws IOException, ClassNotFoundException {
 
-        ObjectInputStream in =
-                new ObjectInputStream(new FileInputStream(caminho));
+        DadosPersistencia dados;
 
-        DadosPersistencia dados = (DadosPersistencia) in.readObject();
+        try (ObjectInputStream in =
+                new ObjectInputStream(new FileInputStream(caminho))) {
 
-        in.close();
+            dados = (DadosPersistencia) in.readObject();
+        }
 
         // Restaurar os contadores
         Colonia.setTotalId(dados.getTotalIdColonia());

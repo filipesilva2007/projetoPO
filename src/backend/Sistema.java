@@ -1,3 +1,4 @@
+
 package backend;
 
 import java.util.ArrayList;
@@ -6,22 +7,27 @@ import java.io.Serializable;
 
 public class Sistema implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     private List<Colonia> colonias;
     private ListaUtilizadores listaUtilizadores;
 
     // Construtor
-    public Sistema(){
+
+    public Sistema() {
         colonias = new ArrayList<>();
         listaUtilizadores = new ListaUtilizadores();
     }
 
-    // Adicionar uma colónia
-    public boolean adicionarColonia(Colonia colonia){
+    // Gestão de colónias
 
-        if (colonia == null){
+    public boolean adicionarColonia(Colonia colonia) {
+
+        if (colonia == null) {
             return false;
         }
-        if (procurarColoniaPorId(colonia.getId()) != null){// se o metodo procurarColoniaPorId retornar diferente de null significa que ja existe uma colonia com esse id, logo nao podemos adicionar outra com o mesmo id
+
+        if (procurarColoniaPorId(colonia.getId()) != null) {
             return false;
         }
 
@@ -29,51 +35,184 @@ public class Sistema implements Serializable {
         return true;
     }
 
-    // Procurar uma colónia pelo ID
-    public Colonia procurarColoniaPorId(int id){
+    public Colonia procurarColoniaPorId(int id) {
 
-        for (Colonia colonia : colonias){
+        for (Colonia colonia : colonias) {
 
-            if (colonia.getId() == id){// se o id da colonia for igual ao id que estamos a procurar, retorna a colonia
+            if (colonia.getId() == id) {
                 return colonia;
             }
         }
+
         return null;
     }
 
-    // Remover uma colónia pelo ID
     public boolean removerColonia(int id) {
 
-        Colonia colonia = procurarColoniaPorId(id);//colonia guarda o resultado do metodo procurarColoniaPorId
-        if (colonia == null){//colonia nao encontrada
-            return false;
-        }
-        colonias.remove(colonia);//se nao é null é porque encontramos e vamos então remover a colonia da lista  
-        return true;
+    Colonia colonia = procurarColoniaPorId(id);
+
+    // Verificar se a colonia existe
+    if (colonia == null) {
+        return false;
     }
 
-    // Registar um utilizador no sistema
-    public boolean registarUtilizador(Utilizador utilizador) {
-        return listaUtilizadores.adicionarUtilizador(utilizador);
+    // Verificar se ainda tem habitantes ou gestores
+    if (!colonia.getHabitantes().isEmpty() ||
+            !colonia.getGestores().isEmpty()) {
+        return false;
     }
 
-    // Procurar um utilizador pelo email
-    public Utilizador procurarUtilizadorPorEmail(String email) {
-        return listaUtilizadores.procurarPorEmail(email);
+    // Remover a colonia do sistema
+    colonias.remove(colonia);
+
+    return true;
     }
 
-    // Remover um utilizador pelo email
-    public boolean removerUtilizador(String email) {
-        return listaUtilizadores.removerUtilizador(email);
-    }
-
-    // Devolver a lista de colónias
     public List<Colonia> getColonias() {
         return new ArrayList<>(colonias);
     }
 
-    // Devolver a lista de utilizadores
+    // Gestão de utilizadores
+
+    public boolean registarUtilizador(Utilizador utilizador) {
+
+        if (utilizador == null ||
+                utilizador.getNome() == null ||
+                utilizador.getNome().isBlank() ||
+                utilizador.getEmail() == null ||
+                utilizador.getEmail().isBlank()) {
+            return false;
+        }
+
+        return listaUtilizadores.adicionarUtilizador(utilizador);
+    }
+
+    public Utilizador procurarUtilizadorPorEmail(String email) {
+        return listaUtilizadores.procurarPorEmail(email);
+    }
+
+    public boolean removerUtilizador(String email) {
+
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (utilizador == null) {
+            return false;
+        }
+
+        // Verificar se é habitante
+        if (utilizador instanceof Habitante) {
+
+            Habitante habitante = (Habitante) utilizador;
+
+            // Não permite remover se ainda pertencer a uma colónia
+            if (habitante.getColonia() != null) {
+                return false;
+            }
+
+            // Não permite remover se ainda tiver missões
+            if (!habitante.getMissoes().isEmpty()) {
+                return false;
+            }
+        }
+
+        // Verificar se é gestor
+        if (utilizador instanceof GestorColonia) {
+
+            GestorColonia gestor = (GestorColonia) utilizador;
+
+            // Não permite remover se ainda pertencer a uma colónia
+            if (gestor.getColonia() != null) {
+                return false;
+            }
+
+            // Não permite remover se supervisionar missões
+            if (gestor.calcularMissoesSupervisionadas() > 0) {
+                return false;
+            }
+        }
+
+        return listaUtilizadores.removerUtilizador(email);
+    }
+
     public ListaUtilizadores getListaUtilizadores() {
         return listaUtilizadores;
+    }
+
+    // Associação de habitantes a colónias
+
+    public boolean adicionarHabitanteAColonia(int idColonia, String email) {
+
+        Colonia colonia = procurarColoniaPorId(idColonia);
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (colonia == null || !(utilizador instanceof Habitante)) {
+            return false;
+        }
+
+        Habitante habitante = (Habitante) utilizador;
+
+        return colonia.adicionarHabitante(habitante);
+    }
+
+    public boolean removerHabitanteDaColonia(int idColonia, String email) {
+
+        Colonia colonia = procurarColoniaPorId(idColonia);
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (colonia == null || !(utilizador instanceof Habitante)) {
+            return false;
+        }
+
+        Habitante habitante = (Habitante) utilizador;
+
+        return colonia.removerHabitante(habitante);
+    }
+
+    // Associação de gestores a colónias
+
+    public boolean adicionarGestorAColonia(int idColonia, String email) {
+
+        Colonia colonia = procurarColoniaPorId(idColonia);
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (colonia == null || !(utilizador instanceof GestorColonia)) {
+            return false;
+        }
+
+        GestorColonia gestor = (GestorColonia) utilizador;
+
+        return colonia.adicionarGestor(gestor);
+    }
+
+    public boolean removerGestorDaColonia(int idColonia, String email) {
+
+        Colonia colonia = procurarColoniaPorId(idColonia);
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (colonia == null || !(utilizador instanceof GestorColonia)) {
+            return false;
+        }
+
+        GestorColonia gestor = (GestorColonia) utilizador;
+
+        return colonia.removerGestor(gestor);
+    }
+
+    // Autenticação
+
+    public Utilizador autenticarUtilizador(String email, String password) {
+
+        if (email == null || email.isBlank() ||
+                password == null || password.isBlank()) {
+            return null;
+        }
+
+        Utilizador utilizador = procurarUtilizadorPorEmail(email);
+
+        if (utilizador != null && utilizador.verificarPassword(password)) {
+            return utilizador;
+        }
+
+        return null;
     }
 }
