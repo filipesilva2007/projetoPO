@@ -1,30 +1,32 @@
+
 package backend;
-//import java.util.ArrayList;
-//import java.util.List;
 
 public class GestorColonia extends Utilizador {
 
     private static int totalIdGestor = 0;
+
     private int idGestor;
     private Colonia colonia;
 
     public GestorColonia(String nome, String email, String password) {
+
         super(nome, email, password);
+
         totalIdGestor++;
         this.idGestor = totalIdGestor;
     }
 
     // Getters
 
-    public int getIdGestor(){
+    public int getIdGestor() {
         return idGestor;
     }
 
-    public Colonia getColonia(){
+    public Colonia getColonia() {
         return colonia;
     }
 
-    static int getTotalIdGestor(){
+    static int getTotalIdGestor() {
         return totalIdGestor;
     }
 
@@ -34,23 +36,27 @@ public class GestorColonia extends Utilizador {
         this.colonia = colonia;
     }
 
-    static void setTotalIdGestor(int totalIdGestor) {
-        GestorColonia.totalIdGestor = totalIdGestor;
+    static void setTotalIdGestor(int total) {
+        totalIdGestor = total;
     }
 
     // Estatísticas
 
     public int calcularMissoesSupervisionadas() {
-    if (colonia == null) {
-        return 0;
-    }
-    int total = 0;
-    for (Missao missao : colonia.getMissoes()) {
-        if (missao.getGestorResponsavel() != null &&
-            missao.getGestorResponsavel().equals(this)) {
-            total++;
+
+        if (colonia == null) {
+            return 0;
         }
+
+        int total = 0;
+
+        for (Missao missao : colonia.getMissoes()) {
+
+            if (missao.getGestorResponsavel() == this) {
+                total++;
+            }
+        }
+
+        return total;
     }
-    return total;
-}
 }
