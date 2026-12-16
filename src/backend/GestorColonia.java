@@ -17,7 +17,6 @@ public class GestorColonia extends Utilizador {
         totalIdGestor++;
         this.idGestor = totalIdGestor;
     }
-
     // Getters
 
     public int getIdGestor() {
@@ -49,13 +48,6 @@ public class GestorColonia extends Utilizador {
     int total = missoesSupervisionadasHistorico;
 
     if (colonia != null) {
-        for (Missao missao : colonia.getMissoes()) {
-            if (missao.getGestorResponsavel() == this) {
-                total++;
-            }
-        }
-
-        total = 0;
 
         for (Missao missao : colonia.getMissoes()) {
 
@@ -63,11 +55,10 @@ public class GestorColonia extends Utilizador {
                 total++;
             }
         }
-
-        return total;
     }
+
     return total;
-    }
+}
     
     void guardarMissoesSupervisionadasHistorico(int quantidade) {
         missoesSupervisionadasHistorico += quantidade;
