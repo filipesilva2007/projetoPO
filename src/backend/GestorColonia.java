@@ -54,6 +54,17 @@ public class GestorColonia extends Utilizador {
                 total++;
             }
         }
+
+        total = 0;
+
+        for (Missao missao : colonia.getMissoes()) {
+
+            if (missao.getGestorResponsavel() == this) {
+                total++;
+            }
+        }
+
+        return total;
     }
     return total;
     }
