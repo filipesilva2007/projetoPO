@@ -7,6 +7,7 @@ import java.io.Serializable;
 
 public class Colonia implements Serializable {
 
+    private static final long serialVersionUID = 1L;
     private static int totalId = 0;
     private int id;
     private String nome;
@@ -32,59 +33,63 @@ public class Colonia implements Serializable {
 
     // Getters
 
-    public int getId(){
+    public int getId() {
         return id;
     }
 
-    public String getNome(){
+    public String getNome() {
         return nome;
     }
 
-    public String getPlaneta(){
+    public String getPlaneta() {
         return planeta;
     }
 
-    public List<Habitante> getHabitantes(){
+    public List<Habitante> getHabitantes() {
         return new ArrayList<>(habitantes);
     }
 
-    public List<GestorColonia> getGestores(){
+    public List<GestorColonia> getGestores() {
         return new ArrayList<>(gestores);
     }
 
-    public List<Missao> getMissoes(){
+    public List<Missao> getMissoes() {
         return new ArrayList<>(missoes);
     }
 
-    static int getTotalId(){
-    return totalId;
+    // Contador de IDs
+
+    static int getTotalId() {
+        return totalId;
     }
+
+    static void setTotalId(int totalId) {
+        Colonia.totalId = totalId;
+    }
+
     // Setters
 
     public void setNome(String nome) {
-        this.nome = nome;
+        if (nome != null && !nome.isBlank()) {
+            this.nome = nome;
+        }
     }
 
     public void setPlaneta(String planeta) {
-        this.planeta = planeta;
-    }
-    
-    static void setTotalId(int totalId){
-    Colonia.totalId = totalId;
+        if (planeta != null && !planeta.isBlank()) {
+            this.planeta = planeta;
+        }
     }
 
     // Gestão de habitantes
 
     public boolean adicionarHabitante(Habitante habitante) {
 
-        if (habitante == null) {
+        if (habitante == null || habitantes.contains(habitante)) {
             return false;
         }
 
-        if (habitantes.contains(habitante)) {
-            return false;
-        }
-
+        // O habitante não pode pertencer a outra colónia
         if (habitante.getColonia() != null) {
             return false;
         }
@@ -95,27 +100,37 @@ public class Colonia implements Serializable {
         return true;
     }
 
+    
     public boolean removerHabitante(Habitante habitante) {
 
         if (habitante == null || !habitantes.contains(habitante)) {
             return false;
         }
 
+        // Retirar o habitante das equipas das missões
+        // e atualizar também a sua lista de missões
+        for (Missao missao : habitante.getMissoes()) {
+            missao.removerParticipante(habitante);
+        }
+
+        // Retirar o habitante da colónia
         habitantes.remove(habitante);
         habitante.setColonia(null);
 
         return true;
     }
 
+
     // Gestão de gestores
 
     public boolean adicionarGestor(GestorColonia gestor) {
 
-        if (gestor == null || gestores.contains(gestor)) {
+        if (gestor == null ||!gestores.isEmpty()) {//gestor é nulo ou ja existe
             return false;
         }
 
-        if (gestor.getColonia() != null) {
+        // O gestor não pode pertencer a outra colónia, nem pode haver 2 gestores na mesma colonia
+        if (gestores.contains(gestor) || gestor.getColonia() != null){
             return false;
         }
 
@@ -125,16 +140,36 @@ public class Colonia implements Serializable {
         return true;
     }
 
-    public boolean removerGestor(GestorColonia gestor) {
+   public boolean removerGestor(GestorColonia gestor) {
 
-        if (gestor == null || !gestores.contains(gestor)) {
-            return false;
+    if (gestor == null || !gestores.contains(gestor)) {
+        return false;
+    }
+
+    int missoesConcluidas = 0;
+
+    // Verificar as missões supervisionadas pelo gestor
+    for (Missao missao : missoes) {
+
+        if (missao.getGestorResponsavel() == gestor) {
+
+            // Não permite sair se ainda tiver missões por concluir
+            if (missao.getEstado() != EstadoMissao.CONCLUIDA) {
+                return false;
+            }
+
+            missoesConcluidas++;
         }
+    }
 
-        gestores.remove(gestor);
-        gestor.setColonia(null);
+    // Guardar o histórico de missões supervisionadas
+    gestor.guardarMissoesSupervisionadasHistorico(missoesConcluidas);
 
-        return true;
+    // Remover o gestor da colónia
+    gestores.remove(gestor);
+    gestor.setColonia(null);
+
+    return true;
     }
 
     // Gestão de missões
@@ -142,6 +177,16 @@ public class Colonia implements Serializable {
     public boolean adicionarMissao(Missao missao) {
 
         if (missao == null || missoes.contains(missao)) {
+            return false;
+        }
+
+        // A missão tem de ter um gestor responsável
+        if (missao.getGestorResponsavel() == null) {
+            return false;
+        }
+
+        // O gestor tem de pertencer a esta colónia
+        if (missao.getGestorResponsavel().getColonia() != this) {
             return false;
         }
 
@@ -154,6 +199,16 @@ public class Colonia implements Serializable {
 
         if (missao == null || !missoes.contains(missao)) {
             return false;
+        }
+
+        // Não permite apagar missões que tenham descobertas registadas
+        if (!missao.getDescobertas().isEmpty()) {
+            return false;
+        }
+
+        // Retirar os participantes das respetivas listas de missões
+        for (Habitante habitante : missao.getEquipaParticipante()) {
+            missao.removerParticipante(habitante);
         }
 
         missoes.remove(missao);

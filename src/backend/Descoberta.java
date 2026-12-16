@@ -1,10 +1,15 @@
+
 package backend;
+
 import java.time.LocalDate;
 import java.io.Serializable;
 
-public class Descoberta implements Serializable{
+public class Descoberta implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private static int totalIdDescoberta = 0;
+
     private int idDescoberta;
     private Missao missaoAssociada;
     private Habitante habitanteResponsavel;
@@ -14,9 +19,14 @@ public class Descoberta implements Serializable{
 
     // Construtor
 
-    public Descoberta(Missao missaoAssociada, Habitante habitanteResponsavel,String tipoDescoberta, LocalDate data, String descricao) {
+    public Descoberta(Missao missaoAssociada,
+            Habitante habitanteResponsavel,
+            String tipoDescoberta,
+            LocalDate data,
+            String descricao) {
 
         totalIdDescoberta++;
+
         this.idDescoberta = totalIdDescoberta;
         this.missaoAssociada = missaoAssociada;
         this.habitanteResponsavel = habitanteResponsavel;
@@ -51,15 +61,17 @@ public class Descoberta implements Serializable{
         return descricao;
     }
 
+    // Getter e setter do contador de IDs
+
     static int getTotalIdDescoberta() {
         return totalIdDescoberta;
     }
 
-    // Setters
-
     static void setTotalIdDescoberta(int totalIdDescoberta) {
-    Descoberta.totalIdDescoberta = totalIdDescoberta;
+        Descoberta.totalIdDescoberta = totalIdDescoberta;
     }
+
+    // Setter
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
@@ -69,11 +81,13 @@ public class Descoberta implements Serializable{
 
     @Override
     public String toString() {
-        return "Descoberta [ID=" + idDescoberta +
-                ", Tipo=" + tipoDescoberta +
-                ", Missão=" + missaoAssociada.getDesignacao() +
-                ", Responsável=" + habitanteResponsavel.getNome() +
-                ", Data=" + data +
-                ", Descrição=" + descricao + "]";
+        return "Descoberta [ID=" + idDescoberta
+                + ", Tipo=" + tipoDescoberta
+                + ", Missão=" + (missaoAssociada != null
+                        ? missaoAssociada.getDesignacao() : "Sem missão")
+                + ", Responsável=" + (habitanteResponsavel != null
+                        ? habitanteResponsavel.getNome() : "Sem responsável")
+                + ", Data=" + data
+                + ", Descrição=" + descricao + "]";
     }
 }

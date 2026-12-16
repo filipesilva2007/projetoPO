@@ -1,24 +1,34 @@
+
 package backend;
+
 public class AdminColonia extends Utilizador {
-    private static int totalIdAdmin=0;// id unico de admin
-	private int idAdmin;
-    
-    public AdminColonia(String nome, String email, String password){
+
+    private static final long serialVersionUID = 1L;
+    private static int totalIdAdmin = 0;
+
+    private int idAdmin;
+
+    public AdminColonia(String nome, String email, String password) {
+
         super(nome, email, password);
+
         totalIdAdmin++;
-        this.idAdmin=totalIdAdmin;
+        this.idAdmin = totalIdAdmin;
     }
-    
-    //getter
-    public int getIdAdmin(){
+
+    // Getter
+
+    public int getIdAdmin() {
         return idAdmin;
     }
-    static int getTotalIdAdmin(){
+
+    // Contador de IDs
+
+    static int getTotalIdAdmin() {
         return totalIdAdmin;
     }
 
-    //setter
-    static void setTotalIdAdmin(int totalIdAdmin){
-        AdminColonia.totalIdAdmin = totalIdAdmin;
+    static void setTotalIdAdmin(int total) {
+        totalIdAdmin = total;
     }
 }
