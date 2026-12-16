@@ -20,9 +20,6 @@ public abstract class Habitante extends Utilizador {
 
         super(nome, email, password);
 
-        totalIdHabitante++;
-        this.idHabitante = totalIdHabitante;
-
         this.profissao = profissao;
         this.missoes = new ArrayList<>();
     }
@@ -66,6 +63,15 @@ public abstract class Habitante extends Utilizador {
 
     public void setColonia(Colonia colonia) {
         this.colonia = colonia;
+    }
+
+
+    void atribuirId() {
+
+        if (idHabitante == 0) {
+            totalIdHabitante++;
+            idHabitante = totalIdHabitante;
+        }
     }
 
     // Gestão de missões

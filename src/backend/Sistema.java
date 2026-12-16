@@ -76,16 +76,39 @@ public class Sistema implements Serializable {
 
     public boolean registarUtilizador(Utilizador utilizador) {
 
-        if (utilizador == null ||
-                utilizador.getNome() == null ||
-                utilizador.getNome().isBlank() ||
-                utilizador.getEmail() == null ||
-                utilizador.getEmail().isBlank()) {
-            return false;
-        }
-
-        return listaUtilizadores.adicionarUtilizador(utilizador);
+    if (utilizador == null ||
+            utilizador.getNome() == null ||
+            utilizador.getNome().isBlank() ||
+            utilizador.getEmail() == null ||
+            utilizador.getEmail().isBlank()) {
+        return false;
     }
+
+    // Verificar se o email já existe
+    if (listaUtilizadores.existeEmail(utilizador.getEmail())) {
+        return false;
+    }
+
+    // Registar o utilizador
+    if (!listaUtilizadores.adicionarUtilizador(utilizador)) {
+        return false;
+    }
+
+    // Atribuir o ID apenas depois do registo ser aceite
+    if (utilizador instanceof Habitante) {
+        ((Habitante) utilizador).atribuirId();
+    }
+
+    else if (utilizador instanceof GestorColonia) {
+        ((GestorColonia) utilizador).atribuirId();
+    }
+
+    else if (utilizador instanceof AdminColonia) {
+        ((AdminColonia) utilizador).atribuirId();
+    }
+
+    return true;
+}
 
     public Utilizador procurarUtilizadorPorEmail(String email) {
         return listaUtilizadores.procurarPorEmail(email);

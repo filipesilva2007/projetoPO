@@ -14,8 +14,6 @@ public class GestorColonia extends Utilizador {
 
         super(nome, email, password);
 
-        totalIdGestor++;
-        this.idGestor = totalIdGestor;
     }
     // Getters
 
@@ -39,6 +37,14 @@ public class GestorColonia extends Utilizador {
 
     static void setTotalIdGestor(int total) {
         totalIdGestor = total;
+    }
+
+    void atribuirId() {
+
+        if (idGestor == 0) {
+            totalIdGestor++;
+            idGestor = totalIdGestor;
+        }
     }
 
     // Estatísticas

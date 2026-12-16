@@ -12,8 +12,6 @@ public class AdminColonia extends Utilizador {
 
         super(nome, email, password);
 
-        totalIdAdmin++;
-        this.idAdmin = totalIdAdmin;
     }
 
     // Getter
@@ -22,6 +20,13 @@ public class AdminColonia extends Utilizador {
         return idAdmin;
     }
 
+    void atribuirId() {
+
+        if (idAdmin == 0) {
+            totalIdAdmin++;
+            idAdmin = totalIdAdmin;
+        }
+    }
     // Contador de IDs
 
     static int getTotalIdAdmin() {
