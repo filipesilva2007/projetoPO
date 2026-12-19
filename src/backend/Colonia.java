@@ -188,6 +188,16 @@ public class Colonia implements Serializable {
             return false;
         }
 
+        for (Missao existente : missoes) {
+
+            if (existente.getDesignacao() != null &&
+                missao.getDesignacao() != null &&
+                existente.getDesignacao().trim().equalsIgnoreCase(missao.getDesignacao().trim())) {
+
+                return false;
+            }
+        }
+
         missoes.add(missao);
 
         return true;

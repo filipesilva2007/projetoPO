@@ -174,6 +174,10 @@ public class Missao implements Serializable {
             return false;
         }
 
+        if (estado != EstadoMissao.EM_CURSO) {
+            return false;
+        }
+
         descobertas.add(descoberta);
 
         return true;

@@ -172,7 +172,7 @@ public class Main {
         System.out.println("3 - Explorador");
         System.out.print("Opcao: ");
 
-        int opcao = Integer.parseInt(teclado.nextLine());
+        int opcao = Leitura.lerInteiro(teclado);
 
         Habitante habitante = null;
 

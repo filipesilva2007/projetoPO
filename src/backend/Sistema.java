@@ -30,6 +30,13 @@ public class Sistema implements Serializable {
         if (procurarColoniaPorId(colonia.getId()) != null) {
             return false;
         }
+        if (colonia.getNome() == null || colonia.getNome().isBlank()) {
+        return false;
+        }
+
+        if (colonia.getPlaneta() == null || colonia.getPlaneta().isBlank()) {
+        return false;
+        }
 
         // Não permite criar outra colónia com o mesmo nome
         for (Colonia existente : colonias) {

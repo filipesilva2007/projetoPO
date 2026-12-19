@@ -144,7 +144,7 @@ public class MenuAdmin {
         }
 
         System.out.print("\nID da colonia a remover: ");
-        int id = Integer.parseInt(teclado.nextLine());
+        int id = Leitura.lerInteiro(teclado);
 
         if (sistema.removerColonia(id)) {
             System.out.println("Colonia removida com sucesso!");
@@ -166,7 +166,7 @@ public class MenuAdmin {
         }
 
         System.out.print("\nID da colonia: ");
-        int idColonia = Integer.parseInt(teclado.nextLine());
+        int idColonia = Leitura.lerInteiro(teclado);
 
         System.out.print("Email do habitante: ");
         String email = teclado.nextLine();
@@ -199,7 +199,7 @@ public class MenuAdmin {
         }
 
         System.out.print("\nID da colonia: ");
-        int idColonia = Integer.parseInt(teclado.nextLine());
+        int idColonia = Leitura.lerInteiro(teclado);
 
         System.out.print("Email do gestor: ");
         String email = teclado.nextLine();
@@ -232,7 +232,7 @@ public class MenuAdmin {
         }
 
         System.out.print("\nID da colonia: ");
-        int idColonia = Integer.parseInt(teclado.nextLine());
+        int idColonia = Leitura.lerInteiro(teclado);
 
         System.out.print("Email do habitante: ");
         String email = teclado.nextLine();
@@ -256,7 +256,7 @@ public class MenuAdmin {
         }
 
         System.out.print("\nID da colonia: ");
-        int idColonia = Integer.parseInt(teclado.nextLine());
+        int idColonia = Leitura.lerInteiro(teclado);
 
         System.out.print("Email do gestor: ");
         String email = teclado.nextLine();

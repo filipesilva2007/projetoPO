@@ -144,7 +144,7 @@ public class MenuGestor {
     private Missao procurarMissao(GestorColonia gestor) {
 
         System.out.print("ID da missão: ");
-        int id = Integer.parseInt(teclado.nextLine());
+        int id = Leitura.lerInteiro(teclado);
 
         Colonia colonia = gestor.getColonia();
 
@@ -191,7 +191,7 @@ public class MenuGestor {
         }
 
         System.out.print("ID do habitante: ");
-        int idHabitante = Integer.parseInt(teclado.nextLine());
+        int idHabitante = Leitura.lerInteiro(teclado);
 
         Habitante habitanteEscolhido = null;
 
@@ -241,7 +241,7 @@ public class MenuGestor {
         }
 
         System.out.print("ID do habitante: ");
-        int idHabitante = Integer.parseInt(teclado.nextLine());
+        int idHabitante = Leitura.lerInteiro(teclado);
 
         Habitante habitanteEscolhido = null;
 
@@ -291,7 +291,7 @@ public class MenuGestor {
         }
 
         System.out.print("ID do responsável: ");
-        int idHabitante = Integer.parseInt(teclado.nextLine());
+        int idHabitante = Leitura.lerInteiro(teclado);
 
         Habitante responsavel = null;
 
@@ -354,7 +354,7 @@ public class MenuGestor {
         System.out.println("3 - CONCLUIDA");
         System.out.print("Novo estado: ");
 
-        int opcao = Integer.parseInt(teclado.nextLine());
+        int opcao = Leitura.lerInteiro(teclado);
 
         switch (opcao) {
 
