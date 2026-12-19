@@ -36,6 +36,7 @@ public class MenuAdmin {
             System.out.println("8 - Consultar estatisticas");
             System.out.println("9 - Consultar utilizadores por colonia");
             System.out.println("10 - Consultar utilizadores sem colonia");
+            System.out.println("11 - Remover utilizador do sistema");
             System.out.println("0 - Voltar");
             System.out.print("Opcao: ");
 
@@ -81,6 +82,10 @@ public class MenuAdmin {
 
                 case 10:
                     consultarUtilizadoresSemColonia();
+                    break;
+
+                case 11:
+                    removerUtilizadorSistema();
                     break;
 
                 case 0:
@@ -410,4 +415,45 @@ public class MenuAdmin {
             System.out.println("Nao existem gestores sem colonia.");
         }
     }
+
+    // 11 - Remover utilizador do sistema
+private void removerUtilizadorSistema() {
+
+    System.out.println("\n===== REMOVER UTILIZADOR DO SISTEMA =====");
+
+    System.out.print("Email do utilizador: ");
+    String email = teclado.nextLine();
+
+    Utilizador utilizador = sistema.procurarUtilizadorPorEmail(email);
+
+    if (utilizador == null) {
+        System.out.println("Utilizador nao encontrado.");
+        return;
+    }
+
+    // Apenas permite remover habitantes e gestores
+    if (!(utilizador instanceof Habitante) &&
+            !(utilizador instanceof GestorColonia)) {
+
+        System.out.println("Nao e possivel remover este tipo de utilizador.");
+        return;
+    }
+
+    System.out.println("Utilizador encontrado: " + utilizador.getNome());
+
+    System.out.print("Tem a certeza que pretende eliminar esta conta? (S/N): ");
+    String confirmacao = teclado.nextLine();
+
+    if (!confirmacao.equalsIgnoreCase("S")) {
+        System.out.println("Operacao cancelada.");
+        return;
+    }
+
+    if (sistema.removerUtilizador(email)) {
+        System.out.println("Utilizador removido definitivamente do sistema!");
+    } else {
+        System.out.println("Nao foi possivel remover o utilizador.");
+        System.out.println("Verifique se ainda pertence a uma colonia ou tem missoes associadas.");
+    }
+}
 }

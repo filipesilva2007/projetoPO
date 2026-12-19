@@ -31,6 +31,14 @@ public class Sistema implements Serializable {
             return false;
         }
 
+        // Não permite criar outra colónia com o mesmo nome
+        for (Colonia existente : colonias) {
+            if (existente.getNome() != null && colonia.getNome() != null &&
+                    existente.getNome().trim().equalsIgnoreCase(colonia.getNome().trim())) {
+                return false;
+            }
+        }
+
         colonias.add(colonia);
         return true;
     }
@@ -103,10 +111,6 @@ public class Sistema implements Serializable {
         ((GestorColonia) utilizador).atribuirId();
     }
 
-    else if (utilizador instanceof AdminColonia) {
-        ((AdminColonia) utilizador).atribuirId();
-    }
-
     return true;
 }
 
@@ -133,7 +137,8 @@ public class Sistema implements Serializable {
             }
 
             // Não permite remover se ainda tiver missões
-            if (!habitante.getMissoes().isEmpty()) {
+            if (!habitante.getMissoes().isEmpty() ||
+                    !habitante.getHistoricoParticipacoes().isEmpty()) {
                 return false;
             }
         }

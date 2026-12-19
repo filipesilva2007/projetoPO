@@ -13,6 +13,7 @@ public abstract class Habitante extends Utilizador {
     private String profissao;
     private Colonia colonia;
     private List<Missao> missoes;
+    private List<Missao> historicoParticipacoes;
 
     // Construtor
 
@@ -22,6 +23,7 @@ public abstract class Habitante extends Utilizador {
 
         this.profissao = profissao;
         this.missoes = new ArrayList<>();
+        this.historicoParticipacoes = new ArrayList<>();
     }
 
     // Getters
@@ -40,6 +42,18 @@ public abstract class Habitante extends Utilizador {
 
     public List<Missao> getMissoes() {
         return new ArrayList<>(missoes);
+    }
+
+    public List<Missao> getHistoricoParticipacoes() {
+        inicializarHistorico();
+        return new ArrayList<>(historicoParticipacoes);
+    }
+
+    // Compatibilidade com ficheiros guardados antes da criação do histórico
+    private void inicializarHistorico() {
+        if (historicoParticipacoes == null) {
+            historicoParticipacoes = new ArrayList<>();
+        }
     }
 
     // Contador de IDs
@@ -78,7 +92,11 @@ public abstract class Habitante extends Utilizador {
 
     public void adicionarMissao(Missao missao) {
 
+        inicializarHistorico();
+
         if (missao != null && !missoes.contains(missao)) {
+            // Se voltar a participar numa missão, deixa de estar apenas no histórico
+            historicoParticipacoes.remove(missao);
             missoes.add(missao);
         }
     }
@@ -90,14 +108,30 @@ public abstract class Habitante extends Utilizador {
         }
     }
 
+    public void guardarParticipacaoHistorica(Missao missao) {
+
+        inicializarHistorico();
+
+        if (missao != null && !historicoParticipacoes.contains(missao)) {
+            historicoParticipacoes.add(missao);
+        }
+    }
+
     // Estatísticas
 
     public int calcularNumeroMissoes() {
 
+        inicializarHistorico();
         int total = 0;
+        List<Missao> todasMissoes = new ArrayList<>(missoes);
 
-        for (Missao missao : missoes) {
+        for (Missao missao : historicoParticipacoes) {
+            if (!todasMissoes.contains(missao)) {
+                todasMissoes.add(missao);
+            }
+        }
 
+        for (Missao missao : todasMissoes) {
             if (missao.getEstado() == EstadoMissao.CONCLUIDA) {
                 total++;
             }
@@ -108,15 +142,19 @@ public abstract class Habitante extends Utilizador {
 
     public int calcularNumeroDescobertas() {
 
+        inicializarHistorico();
         int total = 0;
+        List<Missao> todasMissoes = new ArrayList<>(missoes);
 
-        for (Missao missao : missoes) {
+        for (Missao missao : historicoParticipacoes) {
+            if (!todasMissoes.contains(missao)) {
+                todasMissoes.add(missao);
+            }
+        }
 
+        for (Missao missao : todasMissoes) {
             for (Descoberta descoberta : missao.getDescobertas()) {
-
-                // Verificar se existe responsável e se é este habitante
-                if (descoberta.getHabitanteResponsavel() != null &&
-                        descoberta.getHabitanteResponsavel().equals(this)) {
+                if (descoberta.getHabitanteResponsavel() == this) {
                     total++;
                 }
             }
@@ -124,4 +162,5 @@ public abstract class Habitante extends Utilizador {
 
         return total;
     }
+
 }

@@ -6,13 +6,11 @@ import java.util.Scanner;
 import backend.Habitante;
 import backend.Missao;
 
-public class MenuHabitante {
+public class MenuHabitante{
 
-    
     private Scanner teclado;
 
     // Construtor
-
     public MenuHabitante( Scanner teclado) {
         
         this.teclado = teclado;
@@ -35,8 +33,7 @@ public class MenuHabitante {
             System.out.print("Opção: ");
 
             opcao = Leitura.lerInteiro(teclado);
-
-            switch (opcao) {
+            switch (opcao){
 
                 case 1:
                     consultarDados(habitante);
@@ -84,29 +81,43 @@ public class MenuHabitante {
 
     private void consultarMissoes(Habitante habitante) {
 
-        System.out.println("\n===== AS MINHAS MISSÕES =====");
+        System.out.println("\n===== AS MINHAS MISSÕES ATUAIS =====");
 
         if (habitante.getMissoes().isEmpty()) {
-            System.out.println("Não estás associado a nenhuma missão.");
-            return;
+            System.out.println("Não estás associado a nenhuma missão atualmente.");
+        } else {
+            for (Missao missao : habitante.getMissoes()) {
+                mostrarMissao(missao);
+            }
         }
 
-        for (Missao missao : habitante.getMissoes()) {
+        System.out.println("\n===== HISTÓRICO DE PARTICIPAÇÕES =====");
 
-            System.out.println("------------------------------");
-            System.out.println("ID: " + missao.getIdMissao());
-            System.out.println("Designação: " + missao.getDesignacao());
-            System.out.println("Objetivo: " + missao.getObjetivo());
-            System.out.println("Estado: " + missao.getEstado());
-            System.out.println("Gestor responsável: "
-                    + missao.getGestorResponsavel().getNome());
-            System.out.println("Número de participantes: "
-                    + missao.getEquipaParticipante().size());
-            System.out.println("Número de descobertas: "
-                    + missao.getDescobertas().size());
+        if (habitante.getHistoricoParticipacoes().isEmpty()) {
+            System.out.println("Ainda não tens participações no histórico.");
+        } else {
+            for (Missao missao : habitante.getHistoricoParticipacoes()) {
+                mostrarMissao(missao);
+            }
         }
 
         System.out.println("------------------------------");
+    }
+
+    private void mostrarMissao(Missao missao) {
+
+        System.out.println("------------------------------");
+        System.out.println("ID: " + missao.getIdMissao());
+        System.out.println("Designação: " + missao.getDesignacao());
+        System.out.println("Objetivo: " + missao.getObjetivo());
+        System.out.println("Estado: " + missao.getEstado());
+        System.out.println("Gestor responsável: " +
+                (missao.getGestorResponsavel() != null ?
+                        missao.getGestorResponsavel().getNome() : "Sem gestor"));
+        System.out.println("Número de participantes atuais: " +
+                missao.getEquipaParticipante().size());
+        System.out.println("Número de descobertas: " +
+                missao.getDescobertas().size());
     }
 
     // Consultar estatísticas
@@ -121,7 +132,10 @@ public class MenuHabitante {
         System.out.println("Descobertas registadas: "
                 + habitante.calcularNumeroDescobertas());
 
-        System.out.println("Total de missões associadas: "
+        System.out.println("Missões atuais: "
                 + habitante.getMissoes().size());
+
+        System.out.println("Participações no histórico: "
+                + habitante.getHistoricoParticipacoes().size());
     }
 }

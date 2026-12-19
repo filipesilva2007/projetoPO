@@ -39,7 +39,6 @@ public class Persistencia {
         Colonia.setTotalId(dados.getTotalIdColonia());
         Habitante.setTotalIdHabitante(dados.getTotalIdHabitante());
         GestorColonia.setTotalIdGestor(dados.getTotalIdGestor());
-        AdminColonia.setTotalIdAdmin(dados.getTotalIdAdmin());
         Missao.setTotalIdMissao(dados.getTotalIdMissao());
         Descoberta.setTotalIdDescoberta(dados.getTotalIdDescoberta());
 
@@ -69,7 +68,6 @@ class DadosPersistencia implements Serializable {
         this.totalIdColonia = Colonia.getTotalId();
         this.totalIdHabitante = Habitante.getTotalIdHabitante();
         this.totalIdGestor = GestorColonia.getTotalIdGestor();
-        this.totalIdAdmin = AdminColonia.getTotalIdAdmin();
         this.totalIdMissao = Missao.getTotalIdMissao();
         this.totalIdDescoberta = Descoberta.getTotalIdDescoberta();
     }

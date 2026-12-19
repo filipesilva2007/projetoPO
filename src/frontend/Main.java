@@ -15,11 +15,12 @@ import backend.Utilizador;
 
 public class Main {
 
-    private static Scanner teclado = new Scanner(System.in);
+    private static Scanner teclado;
     private static Sistema sistema;
 
     public static void main(String[] args) {
 
+        teclado = new Scanner(System.in);
         carregarSistema();
 
         int opcao;
@@ -42,7 +43,7 @@ public class Main {
             }
 
             System.out.print("Opcao: ");
-            opcao = Integer.parseInt(teclado.nextLine());
+            opcao = Leitura.lerInteiro(teclado);
 
             if (!existeAdministrador()) {
 

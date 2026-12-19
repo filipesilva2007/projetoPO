@@ -131,6 +131,11 @@ public class Missao implements Serializable {
     }
 
     public boolean removerParticipante(Habitante habitante) {
+        return removerParticipante(habitante, true);
+    }
+
+    // Permite distinguir a saída de um participante da eliminação da missão
+    boolean removerParticipante(Habitante habitante, boolean guardarHistorico) {
 
         if (habitante == null || !equipaParticipante.contains(habitante)) {
             return false;
@@ -138,6 +143,10 @@ public class Missao implements Serializable {
 
         equipaParticipante.remove(habitante);
         habitante.removerMissao(this);
+
+        if (guardarHistorico) {
+            habitante.guardarParticipacaoHistorica(this);
+        }
 
         return true;
     }
