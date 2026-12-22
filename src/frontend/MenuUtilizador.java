@@ -1,18 +1,18 @@
-
 package frontend;
 
 import java.util.Scanner;
 import backend.Utilizador;
 
-public class MenuUtilizador {
+public class MenuUtilizador{
 
-    private Scanner teclado;
+    private Scanner teclado;//ler dados introduzidos pelo utilizador 
 
-    public MenuUtilizador(Scanner teclado) {
+    public MenuUtilizador(Scanner teclado){
         this.teclado = teclado;
     }
 
-    public void editarDados(Utilizador utilizador) {
+    public void editarDados(Utilizador utilizador){// o metodo recebe o utilizador que pretende alterar os seus dados, assim alteramos
+        //diretamente os dados do utilizador
 
         int opcao;
 
@@ -49,32 +49,32 @@ public class MenuUtilizador {
         } while (opcao != 0);
     }
 
-    private void alterarNome(Utilizador utilizador) {
+    private void alterarNome(Utilizador utilizador){
 
         System.out.print("Novo nome: ");
         String novoNome = teclado.nextLine();
 
-        if (novoNome == null || novoNome.trim().isEmpty()) {
+        if (novoNome == null || novoNome.trim().isEmpty()){// verifica se o novo nome é nulo ou esta em branco
             System.out.println("O nome nao pode estar vazio.");
             return;
         }
 
-        utilizador.setNome(novoNome);
+        utilizador.setNome(novoNome);//altera o nome
 
         System.out.println("Nome alterado com sucesso!");
     }
 
-    private void alterarPassword(Utilizador utilizador) {
+    private void alterarPassword(Utilizador utilizador){
 
         System.out.print("Nova password: ");
-        String novaPassword = teclado.nextLine();
+        String novaPassword = teclado.nextLine();//le a password introduzida 
 
-        if (novaPassword == null || novaPassword.trim().isEmpty()) {
+        if (novaPassword == null || novaPassword.trim().isEmpty()){//verifica se a password não é nula ou esta vazia
             System.out.println("A password nao pode estar vazia.");
             return;
         }
 
-        utilizador.setPassword(novaPassword);
+        utilizador.setPassword(novaPassword);//altera a password
 
         System.out.println("Password alterada com sucesso!");
     }

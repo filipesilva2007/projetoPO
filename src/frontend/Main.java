@@ -1,7 +1,6 @@
-
 package frontend;
 
-import java.util.Scanner;
+import java.util.Scanner;//ler dados introduzidos pelo utilizador
 
 import backend.AdminColonia;
 import backend.Cientista;
@@ -13,28 +12,28 @@ import backend.Persistencia;
 import backend.Sistema;
 import backend.Utilizador;
 
-public class Main {
+public class Main{
 
-    private static Scanner teclado;
-    private static Sistema sistema;
+    private static Scanner teclado;// Scanner partilhado pelos vários métodos da classe para ler dados do teclado
+    private static Sistema sistema;//contem os dados das colonias e utilizadores
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
 
-        teclado = new Scanner(System.in);
-        carregarSistema();
+        teclado = new Scanner(System.in);//inicializa o scanner
+        carregarSistema();//carrega os dados so sistema
 
         int opcao;
 
         do {
             System.out.println("\n===== SISTEMA DE COLONIAS ESPACIAIS =====");
 
-            if (!existeAdministrador()) {
+            if (!existeAdministrador()){//na primeira seção vai aparecer apenas opçao de criar um administrador
 
                 System.out.println("Ainda nao existe administrador.");
                 System.out.println("1 - Criar primeiro administrador");
                 System.out.println("0 - Sair");
 
-            } else {
+            } else{//depois ja tem as opçoes normais de criar habitante ou gestor
 
                 System.out.println("1 - Iniciar sessao");
                 System.out.println("2 - Criar conta de habitante");
@@ -43,9 +42,9 @@ public class Main {
             }
 
             System.out.print("Opcao: ");
-            opcao = Leitura.lerInteiro(teclado);
+            opcao = Leitura.lerInteiro(teclado);//garantimos que escolheu um inteiro
 
-            if (!existeAdministrador()) {
+            if (!existeAdministrador()){//na primeira seçao apenas pode criar conta de admin
 
                 switch (opcao) {
                     case 1:
@@ -53,7 +52,7 @@ public class Main {
                         break;
 
                     case 0:
-                        guardarSistema();
+                        guardarSistema();//guarda os dados antes de terminar o programa
                         System.out.println("A sair do sistema...");
                         break;
 
@@ -61,9 +60,9 @@ public class Main {
                         System.out.println("Opcao invalida!");
                 }
 
-            } else {
+            } else{
 
-                switch (opcao) {
+                switch (opcao){
                     case 1:
                         iniciarSessao();
                         break;
@@ -86,40 +85,39 @@ public class Main {
                 }
             }
 
-        } while (opcao != 0);
+        } while (opcao != 0);//aparece o main em ciclo ate a opçao escolhida ser 0 para sair
 
-        teclado.close();
+        teclado.close();//fecha o scanner
     }
 
-    private static void carregarSistema() {
+    private static void carregarSistema(){
 
-        try {
+        try {//tenta carregar o sistema que foi guardado anteriormente no ficheiro
             sistema = Persistencia.carregarSistema("sistema.dat");
             System.out.println("Sistema carregado com sucesso!");
 
-        } catch (Exception e) {
+        } catch (Exception e){//caso falhe cria um novo sistema
             sistema = new Sistema();
             System.out.println("Foi criado um novo sistema.");
         }
     }
 
-    private static void guardarSistema() {
+    private static void guardarSistema(){
 
-        try {
+        try {//tenta guardar os dados atuais no ficheiro
             Persistencia.guardarSistema(sistema, "sistema.dat");
             System.out.println("Dados guardados com sucesso!");
 
-        } catch (Exception e) {
+        } catch (Exception e){//caso falhe apresenta a mensagem de erro
             System.out.println("Erro ao guardar os dados: " + e.getMessage());
         }
     }
 
-    private static boolean existeAdministrador() {
+    private static boolean existeAdministrador(){
 
-        for (Utilizador utilizador :
-                sistema.getListaUtilizadores().getUtilizadores()) {
+        for (Utilizador utilizador : sistema.getListaUtilizadores().getUtilizadores()){//percorre todos os utilizadores da lista de utilizadores
 
-            if (utilizador instanceof AdminColonia) {
+            if (utilizador instanceof AdminColonia){// verifica se o utilizador é administrador da colonia
                 return true;
             }
         }
@@ -127,7 +125,7 @@ public class Main {
         return false;
     }
 
-    private static void criarPrimeiroAdministrador() {
+    private static void criarPrimeiroAdministrador(){
 
         System.out.println("\n===== CRIAR PRIMEIRO ADMINISTRADOR =====");
 
@@ -139,11 +137,11 @@ public class Main {
 
         System.out.print("Password: ");
         String password = teclado.nextLine();
+        
+        //Pede os dados ao utilizador e cria um novo admin com os dados introduzidos
+        AdminColonia admin = new AdminColonia(nome, email, password);
 
-        AdminColonia admin =
-                new AdminColonia(nome, email, password);
-
-        if (sistema.registarUtilizador(admin)) {
+        if (sistema.registarUtilizador(admin)){//se é verdade que registou o admin da a mensagem de sucesso se nao envia a mensagem de erro
 
             System.out.println("Administrador criado com sucesso!");
             guardarSistema();
@@ -153,7 +151,7 @@ public class Main {
         }
     }
 
-    private static void criarContaHabitante() {
+    private static void criarContaHabitante(){//pede os dados e cria um novo habitante
 
         System.out.println("\n===== CRIAR CONTA DE HABITANTE =====");
 
@@ -176,33 +174,27 @@ public class Main {
 
         Habitante habitante = null;
 
-        switch (opcao) {
+        switch (opcao){
 
             case 1:
                 System.out.print("Area cientifica: ");
                 String area = teclado.nextLine();
 
-                habitante = new Cientista(
-                    nome, email, password, "Cientista", area
-                );
+                habitante = new Cientista(nome, email, password, "Cientista", area);
                 break;
 
             case 2:
                 System.out.print("Especialidade tecnica: ");
                 String especialidade = teclado.nextLine();
 
-                habitante = new Engenheiro(
-                    nome, email, password, "Engenheiro", especialidade
-                );
+                habitante = new Engenheiro(nome, email, password, "Engenheiro", especialidade);
                 break;
 
             case 3:
                 System.out.print("Local de exploracao: ");
                 String local = teclado.nextLine();
 
-                habitante = new Explorador(
-                    nome, email, password, "Explorador", local
-                );
+                habitante = new Explorador(nome, email, password, "Explorador", local);
                 break;
 
             default:
@@ -210,19 +202,19 @@ public class Main {
                 return;
         }
 
-        if (sistema.registarUtilizador(habitante)) {
+        if (sistema.registarUtilizador(habitante)){// se tudo correu bem, o habitante criado vai entrar na verificaçao de registado e enviar mensagem de sucesso
 
             System.out.println("\nConta de habitante criada com sucesso!");
             System.out.println("Ja pode iniciar sessao.");
 
-            guardarSistema();
+            guardarSistema();//guarda o novo habitante
 
         } else {
             System.out.println("Nao foi possivel criar a conta.");
         }
     }
 
-    private static void criarContaGestor() {
+    private static void criarContaGestor(){//pede os dados e cria um novo gestor
 
         System.out.println("\n===== CRIAR CONTA DE GESTOR =====");
 
@@ -235,10 +227,9 @@ public class Main {
         System.out.print("Password: ");
         String password = teclado.nextLine();
 
-        GestorColonia gestor =
-                new GestorColonia(nome, email, password);
+        GestorColonia gestor = new GestorColonia(nome, email, password);
 
-        if (sistema.registarUtilizador(gestor)) {
+        if (sistema.registarUtilizador(gestor)){//verifica se a criaçao do gestor foi bem sucedida ou não
 
             System.out.println("\nConta de gestor criada com sucesso!");
             System.out.println("Ja pode iniciar sessao.");
@@ -252,7 +243,7 @@ public class Main {
     }
 
     
-private static void iniciarSessao() {
+private static void iniciarSessao(){
 
     System.out.println("\n===== INICIAR SESSAO =====");
 
@@ -262,10 +253,10 @@ private static void iniciarSessao() {
     System.out.print("Password: ");
     String password = teclado.nextLine();
 
-    Utilizador utilizador =
-            sistema.autenticarUtilizador(email, password);
+    // Verifica se o email e a password correspondem a um utilizador registado
+    Utilizador utilizador = sistema.autenticarUtilizador(email, password);
 
-    if (utilizador == null) {
+    if (utilizador == null){//autenticação falhada
         System.out.println("Email ou password incorretos!");
         return;
     }
@@ -283,21 +274,21 @@ private static void iniciarSessao() {
 
         opcao = Leitura.lerInteiro(teclado);
 
-        switch (opcao) {
+        switch (opcao){ 
 
-            case 1:
+            case 1://aqui apenas verifica o papel do utilizador que iniciou seção e reencaminha para o respetivo menu
 
-                if (utilizador instanceof AdminColonia) {
+                if (utilizador instanceof AdminColonia){
 
                     MenuAdmin menu = new MenuAdmin(sistema, teclado);
                     menu.mostrarMenu((AdminColonia) utilizador);
 
-                } else if (utilizador instanceof GestorColonia) {
+                } else if (utilizador instanceof GestorColonia){
 
                     MenuGestor menu = new MenuGestor( teclado);
                     menu.mostrarMenu((GestorColonia) utilizador);
 
-                } else if (utilizador instanceof Habitante) {
+                } else if (utilizador instanceof Habitante){
 
                     MenuHabitante menu = new MenuHabitante(teclado);
                     menu.mostrarMenu((Habitante) utilizador);
@@ -306,14 +297,11 @@ private static void iniciarSessao() {
                 guardarSistema();
                 break;
 
-            case 2:
+            case 2://aqui encaminha para o menu utilizador onde edita os dados pessoais
+                MenuUtilizador menuUtilizador = new MenuUtilizador(teclado);
+                menuUtilizador.editarDados(utilizador);//permite ao utilizador aditar os seus dados
 
-                MenuUtilizador menuUtilizador =
-                        new MenuUtilizador(teclado);
-
-                menuUtilizador.editarDados(utilizador);
-
-                guardarSistema();
+                guardarSistema();//guarda as alteraçoes
                 break;
 
             case 0:
@@ -326,7 +314,7 @@ private static void iniciarSessao() {
 
     } while (opcao != 0);
 
-    guardarSistema();
+    guardarSistema();//guarda o sistema antes de terminar sessão
     }
 
 }
