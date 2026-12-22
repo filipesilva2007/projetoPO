@@ -1,4 +1,3 @@
-
 package frontend;
 
 import java.util.Scanner;
@@ -12,15 +11,15 @@ import backend.GestorColonia;
 
 public class MenuAdmin {
 
-    private Sistema sistema;
-    private Scanner teclado;
+    private Sistema sistema;//carregar os dados do sistema
+    private Scanner teclado;//ler do teclado
 
     public MenuAdmin(Sistema sistema, Scanner teclado) {
         this.sistema = sistema;
         this.teclado = teclado;
     }
 
-    public void mostrarMenu(AdminColonia admin) {
+    public void mostrarMenu(AdminColonia admin){
 
         int opcao;
 
@@ -42,7 +41,7 @@ public class MenuAdmin {
 
             opcao = Leitura.lerInteiro(teclado);
 
-            switch (opcao) {
+            switch (opcao){
 
                 case 1:
                     criarColonia();
@@ -100,7 +99,7 @@ public class MenuAdmin {
     }
 
     // 1 - Criar colonia
-    private void criarColonia() {
+    private void criarColonia(){
 
         System.out.println("\n===== CRIAR COLONIA =====");
 
@@ -110,9 +109,9 @@ public class MenuAdmin {
         System.out.print("Planeta: ");
         String planeta = teclado.nextLine();
 
-        Colonia colonia = new Colonia(nome, planeta);
+        Colonia colonia = new Colonia(nome, planeta);//construimos a colonia e vamos fazer as verificaçoes a seguir
 
-        if (sistema.adicionarColonia(colonia)) {
+        if (sistema.adicionarColonia(colonia)){//chamamos o metodo da classe Sistema para verificar se a colonia esta bem preenchida
             System.out.println("Colonia criada com sucesso!");
         } else {
             System.out.println("Nao foi possivel criar a colonia.");
@@ -120,33 +119,33 @@ public class MenuAdmin {
     }
 
     // 2 - Listar colonias
-    private void listarColonias() {
+    private void listarColonias(){
 
         System.out.println("\n===== LISTA DE COLONIAS =====");
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             System.out.println("Nao existem colonias registadas.");
             return;
         }
 
-        for (Colonia colonia : sistema.getColonias()) {
+        for (Colonia colonia : sistema.getColonias()){//percorre e lista todas as colonias
             System.out.println(colonia);
         }
     }
 
     // 3 - Remover colonia
-    private void removerColonia() {
+    private void removerColonia(){
 
-        listarColonias();
+        listarColonias();//lista de colonias
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){//verifica se existem colonias 
             return;
         }
 
         System.out.print("\nID da colonia a remover: ");
         int id = Leitura.lerInteiro(teclado);
 
-        if (sistema.removerColonia(id)) {
+        if (sistema.removerColonia(id)){//chama o metodo removerColonia da classe Sistema
             System.out.println("Colonia removida com sucesso!");
         } else {
             System.out.println("Nao foi possivel remover a colonia.");
@@ -155,31 +154,30 @@ public class MenuAdmin {
     }
 
     // 4 - Associar habitante a colonia
-    private void associarHabitante() {
+    private void associarHabitante(){
 
         System.out.println("\n===== ASSOCIAR HABITANTE =====");
 
-        listarColonias();
+        listarColonias();//mostra as colonias
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             return;
         }
 
-        System.out.print("\nID da colonia: ");
+        System.out.print("\nID da colonia: ");//id da colonia a que se vai associar
         int idColonia = Leitura.lerInteiro(teclado);
 
         System.out.print("Email do habitante: ");
         String email = teclado.nextLine();
 
-        Utilizador utilizador =
-                sistema.procurarUtilizadorPorEmail(email);
+        Utilizador utilizador = sistema.procurarUtilizadorPorEmail(email);//procura o email no sistema
 
-        if (!(utilizador instanceof Habitante)) {
+        if (!(utilizador instanceof Habitante)){// vemos se é um habitante
             System.out.println("Habitante nao encontrado.");
             return;
         }
 
-        if (sistema.adicionarHabitanteAColonia(idColonia, email)) {
+        if (sistema.adicionarHabitanteAColonia(idColonia, email)){//tenta adicionar um habitante á colonia
             System.out.println("Habitante associado com sucesso!");
         } else {
             System.out.println("Nao foi possivel associar o habitante.");
@@ -188,13 +186,13 @@ public class MenuAdmin {
     }
 
     // 5 - Associar gestor a colonia
-    private void associarGestor() {
+    private void associarGestor(){
 
         System.out.println("\n===== ASSOCIAR GESTOR =====");
 
-        listarColonias();
+        listarColonias();//lista as colonias
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             return;
         }
 
@@ -204,15 +202,14 @@ public class MenuAdmin {
         System.out.print("Email do gestor: ");
         String email = teclado.nextLine();
 
-        Utilizador utilizador =
-                sistema.procurarUtilizadorPorEmail(email);
+        Utilizador utilizador = sistema.procurarUtilizadorPorEmail(email);//guarda o utilizador com o email pertendido
 
-        if (!(utilizador instanceof GestorColonia)) {
+        if (!(utilizador instanceof GestorColonia)){//verifica se o utilizador é mesmo um gestor
             System.out.println("Gestor nao encontrado.");
             return;
         }
 
-        if (sistema.adicionarGestorAColonia(idColonia, email)) {
+        if (sistema.adicionarGestorAColonia(idColonia, email)){//tenta associar o gestor á colonia 
             System.out.println("Gestor associado com sucesso!");
         } else {
             System.out.println("Nao foi possivel associar o gestor.");
@@ -221,23 +218,23 @@ public class MenuAdmin {
     }
 
     // 6 - Remover habitante de colonia
-    private void removerHabitante() {
+    private void removerHabitante(){
 
         System.out.println("\n===== REMOVER HABITANTE DA COLONIA =====");
 
-        listarColonias();
+        listarColonias();//lista as colonias
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             return;
         }
 
         System.out.print("\nID da colonia: ");
         int idColonia = Leitura.lerInteiro(teclado);
-
+        //indicamos a colonia
         System.out.print("Email do habitante: ");
         String email = teclado.nextLine();
-
-        if (sistema.removerHabitanteDaColonia(idColonia, email)) {
+        //indicamos o email do habitante
+        if (sistema.removerHabitanteDaColonia(idColonia, email)){// chamamos o metodo da classe Sistema
             System.out.println("Habitante removido da colonia!");
         } else {
             System.out.println("Nao foi possivel remover o habitante.");
@@ -245,13 +242,13 @@ public class MenuAdmin {
     }
 
     // 7 - Remover gestor de colonia
-    private void removerGestor() {
+    private void removerGestor(){
 
         System.out.println("\n===== REMOVER GESTOR DA COLONIA =====");
 
-        listarColonias();
+        listarColonias();//lista as colonias
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             return;
         }
 
@@ -261,7 +258,8 @@ public class MenuAdmin {
         System.out.print("Email do gestor: ");
         String email = teclado.nextLine();
 
-        if (sistema.removerGestorDaColonia(idColonia, email)) {
+        //guarda o id da colonia e o email do gestor e tenta remover 
+        if (sistema.removerGestorDaColonia(idColonia, email)){
             System.out.println("Gestor removido da colonia!");
         } else {
             System.out.println("Nao foi possivel remover o gestor.");
@@ -269,7 +267,7 @@ public class MenuAdmin {
     }
 
     // 8 - Consultar estatisticas
-    private void consultarEstatisticas() {
+    private void consultarEstatisticas(){
 
         System.out.println("\n===== ESTATISTICAS DO SISTEMA =====");
 
@@ -278,55 +276,49 @@ public class MenuAdmin {
         int totalMissoes = 0;
         int missoesConcluidas = 0;
 
-        for (Colonia colonia : sistema.getColonias()) {
+        for (Colonia colonia : sistema.getColonias()){//soma os contadores das colonias atuais
 
             totalHabitantes += colonia.getHabitantes().size();
             totalGestores += colonia.getGestores().size();
             totalMissoes += colonia.getMissoes().size();
             missoesConcluidas += colonia.calcularMissoesConcluidas();
         }
+        //mostramos esses contadores
+        System.out.println("Total de colonias: " + sistema.getColonias().size());
 
-        System.out.println("Total de colonias: "
-                + sistema.getColonias().size());
+        System.out.println("Total de habitantes associados: " + totalHabitantes);
 
-        System.out.println("Total de habitantes associados: "
-                + totalHabitantes);
+        System.out.println("Total de gestores associados: " + totalGestores);
 
-        System.out.println("Total de gestores associados: "
-                + totalGestores);
+        System.out.println("Total de missoes: " + totalMissoes);
 
-        System.out.println("Total de missoes: "
-                + totalMissoes);
-
-        System.out.println("Missoes concluidas: "
-                + missoesConcluidas);
+        System.out.println("Missoes concluidas: " + missoesConcluidas);
     }
 
     // 9 - Consultar utilizadores por colonia
-    private void consultarUtilizadoresPorColonia() {
+    private void consultarUtilizadoresPorColonia(){
 
         System.out.println("\n===== UTILIZADORES POR COLONIA =====");
 
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()){
             System.out.println("Nao existem colonias registadas.");
             return;
         }
 
-        for (Colonia colonia : sistema.getColonias()) {
+        for (Colonia colonia : sistema.getColonias()){//percorre a lista de colonias
 
             System.out.println("\n==================================");
             System.out.println("COLONIA: " + colonia.getNome());
             System.out.println("ID: " + colonia.getId());
             System.out.println("PLANETA: " + colonia.getPlaneta());
 
-            // Habitantes
             System.out.println("\n--- HABITANTES ---");
 
-            if (colonia.getHabitantes().isEmpty()) {
+            if (colonia.getHabitantes().isEmpty()){
                 System.out.println("Nao existem habitantes associados.");
             } else {
 
-                for (Habitante habitante : colonia.getHabitantes()) {
+                for (Habitante habitante : colonia.getHabitantes()){//mostra os habitantes de cada colonia
 
                     System.out.println("ID: " + habitante.getIdHabitante());
                     System.out.println("Nome: " + habitante.getNome());
@@ -339,11 +331,11 @@ public class MenuAdmin {
             // Gestores
             System.out.println("\n--- GESTORES ---");
 
-            if (colonia.getGestores().isEmpty()) {
+            if (colonia.getGestores().isEmpty()){
                 System.out.println("Nao existem gestores associados.");
             } else {
 
-                for (GestorColonia gestor : colonia.getGestores()) {
+                for (GestorColonia gestor : colonia.getGestores()){//gestores associados a cada colonia
 
                     System.out.println("ID: " + gestor.getIdGestor());
                     System.out.println("Nome: " + gestor.getNome());
@@ -355,7 +347,7 @@ public class MenuAdmin {
     }
 
     // 10 - Consultar utilizadores sem colonia
-    private void consultarUtilizadoresSemColonia() {
+    private void consultarUtilizadoresSemColonia(){
 
         System.out.println("\n===== UTILIZADORES SEM COLONIA =====");
 
@@ -365,16 +357,15 @@ public class MenuAdmin {
         // Procurar habitantes sem colonia
         System.out.println("\n--- HABITANTES SEM COLONIA ---");
 
-        for (Utilizador utilizador :
-                sistema.getListaUtilizadores().getUtilizadores()) {
+        for (Utilizador utilizador : sistema.getListaUtilizadores().getUtilizadores()){//percorre os utilizadores registados
 
-            if (utilizador instanceof Habitante) {
+            if (utilizador instanceof Habitante){//se o utilizador for um habitante
 
-                Habitante habitante = (Habitante) utilizador;
+                Habitante habitante = (Habitante) utilizador;//converte para um habitante
 
-                if (habitante.getColonia() == null) {
+                if (habitante.getColonia() == null){//verifica se nao esta associado a colonia
 
-                    encontrouHabitantes = true;
+                    encontrouHabitantes = true;//encontrou pelo menos 1 habitante sem colonia
 
                     System.out.println("ID: " + habitante.getIdHabitante());
                     System.out.println("Nome: " + habitante.getNome());
@@ -385,21 +376,20 @@ public class MenuAdmin {
             }
         }
 
-        if (!encontrouHabitantes) {
+        if (!encontrouHabitantes){//ve se não foi encontrado nenhum habitante sem colónia
             System.out.println("Nao existem habitantes sem colonia.");
         }
 
         // Procurar gestores sem colonia
         System.out.println("\n--- GESTORES SEM COLONIA ---");
 
-        for (Utilizador utilizador :
-                sistema.getListaUtilizadores().getUtilizadores()) {
+        for (Utilizador utilizador : sistema.getListaUtilizadores().getUtilizadores()) {
 
-            if (utilizador instanceof GestorColonia) {
+            if (utilizador instanceof GestorColonia){//ve se o utilizador é um gestor
 
                 GestorColonia gestor = (GestorColonia) utilizador;
 
-                if (gestor.getColonia() == null) {
+                if (gestor.getColonia() == null){//gestores sem colonia
 
                     encontrouGestores = true;
 
@@ -411,13 +401,13 @@ public class MenuAdmin {
             }
         }
 
-        if (!encontrouGestores) {
+        if (!encontrouGestores){
             System.out.println("Nao existem gestores sem colonia.");
         }
     }
 
     // 11 - Remover utilizador do sistema
-private void removerUtilizadorSistema() {
+private void removerUtilizadorSistema(){
 
     System.out.println("\n===== REMOVER UTILIZADOR DO SISTEMA =====");
 
@@ -425,15 +415,15 @@ private void removerUtilizadorSistema() {
     String email = teclado.nextLine();
 
     Utilizador utilizador = sistema.procurarUtilizadorPorEmail(email);
+    //procuramos o utilizador a remover pelo seu email
 
-    if (utilizador == null) {
+    if (utilizador == null){
         System.out.println("Utilizador nao encontrado.");
         return;
     }
 
     // Apenas permite remover habitantes e gestores
-    if (!(utilizador instanceof Habitante) &&
-            !(utilizador instanceof GestorColonia)) {
+    if (!(utilizador instanceof Habitante) && !(utilizador instanceof GestorColonia)){
 
         System.out.println("Nao e possivel remover este tipo de utilizador.");
         return;
@@ -444,14 +434,14 @@ private void removerUtilizadorSistema() {
     System.out.print("Tem a certeza que pretende eliminar esta conta? (S/N): ");
     String confirmacao = teclado.nextLine();
 
-    if (!confirmacao.equalsIgnoreCase("S")) {
+    if (!confirmacao.equalsIgnoreCase("S")){//se a confirmaçao for diferente de S entao cancela, senao
         System.out.println("Operacao cancelada.");
         return;
     }
 
-    if (sistema.removerUtilizador(email)) {
+    if (sistema.removerUtilizador(email)){//remove do sistema se nao tiver missoes em curso ou estiver numa colonia
         System.out.println("Utilizador removido definitivamente do sistema!");
-    } else {
+    } else {//retira-o da lista de utilizadores, o metodo esta na classe ListaUtilizadores
         System.out.println("Nao foi possivel remover o utilizador.");
         System.out.println("Verifique se ainda pertence a uma colonia ou tem missoes associadas.");
     }

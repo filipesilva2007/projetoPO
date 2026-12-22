@@ -10,20 +10,20 @@ import backend.Missao;
 import backend.Descoberta;
 import backend.EstadoMissao;
 
-public class MenuGestor {
+public class MenuGestor{
 
-    private Scanner teclado;
+    private Scanner teclado;//ler dados introduzidos pelo utilizador
 
     // Construtor
 
-    public MenuGestor( Scanner teclado) {
+    public MenuGestor( Scanner teclado){
         
         this.teclado = teclado;
     }
 
     // Menu principal
 
-    public void mostrarMenu(GestorColonia gestor) {
+    public void mostrarMenu(GestorColonia gestor){
 
         int opcao;
 
@@ -43,7 +43,7 @@ public class MenuGestor {
 
             opcao = Leitura.lerInteiro(teclado);
 
-            switch (opcao) {
+            switch (opcao){
 
                 case 1:
                     criarMissao(gestor);
@@ -86,11 +86,11 @@ public class MenuGestor {
 
     // Criar missão
 
-    private void criarMissao(GestorColonia gestor) {
+    private void criarMissao(GestorColonia gestor){
 
-        Colonia colonia = gestor.getColonia();
+        Colonia colonia = gestor.getColonia();//colonia fica com a colonia do gestor ou null caso ele nao pertenca a nenhuma
 
-        if (colonia == null) {
+        if (colonia == null){
             System.out.println("O gestor não está associado a nenhuma colónia!");
             return;
         }
@@ -103,36 +103,36 @@ public class MenuGestor {
         System.out.print("Objetivo: ");
         String objetivo = teclado.nextLine();
 
-        if (designacao.isBlank() || objetivo.isBlank()) {
+        if (designacao.isBlank() || objetivo.isBlank()){//verifica se o campo é nulo ou esta em branco
             System.out.println("Preencha todos os campos!");
             return;
         }
 
         Missao missao = new Missao(designacao, objetivo, gestor);
 
-        if (colonia.adicionarMissao(missao)) {
+        if (colonia.adicionarMissao(missao)){//adicionarMissao devolve true se funcionar
             System.out.println("Missão criada com sucesso!");
-        } else {
+        } else{
             System.out.println("Não foi possível criar a missão!");
         }
     }
 
     // Listar missões
 
-    private void listarMissoes(GestorColonia gestor) {
+    private void listarMissoes(GestorColonia gestor){
 
         Colonia colonia = gestor.getColonia();
 
-        if (colonia == null || colonia.getMissoes().isEmpty()) {
+        if (colonia == null || colonia.getMissoes().isEmpty()){//se a colonia é nula ou não tem missoes registadas
             System.out.println("Não existem missões registadas.");
             return;
         }
 
         System.out.println("\n===== MISSÕES DA COLÓNIA =====");
 
-        for (Missao missao : colonia.getMissoes()) {
+        for (Missao missao : colonia.getMissoes()){//percorre todas as missoes da colonia
 
-            if (missao.getGestorResponsavel() == gestor) {
+            if (missao.getGestorResponsavel() == gestor){//se o gestor for o que nos procuramos, mostramos as missoes associadas
                 System.out.println("------------------------------");
                 System.out.println(missao);
             }
@@ -141,53 +141,51 @@ public class MenuGestor {
 
     // Procurar missão pelo ID
 
-    private Missao procurarMissao(GestorColonia gestor) {
+    private Missao procurarMissao(GestorColonia gestor){
 
         System.out.print("ID da missão: ");
         int id = Leitura.lerInteiro(teclado);
 
         Colonia colonia = gestor.getColonia();
 
-        if (colonia == null) {
+        if (colonia == null){//gestor não associado a nenhuma colonia
             return null;
         }
 
-        for (Missao missao : colonia.getMissoes()) {
+        for (Missao missao : colonia.getMissoes()){//percorre as missoes da colonia
 
-            if (missao.getIdMissao() == id &&
-                    missao.getGestorResponsavel() == gestor) {
+            if (missao.getIdMissao() == id && missao.getGestorResponsavel() == gestor){//se o id da missao corresponde 
+            // ao que procuramos e o gestor responsavel for o que procuramos mostramos essa missao
                 return missao;
             }
         }
-
         return null;
     }
 
     // Adicionar participante
 
-    private void adicionarParticipante(GestorColonia gestor) {
+    private void adicionarParticipante(GestorColonia gestor){//adicionar participante á missao
 
         System.out.println("\n===== ADICIONAR PARTICIPANTE =====");
 
         Missao missao = procurarMissao(gestor);
 
-        if (missao == null) {
+        if (missao == null){
             System.out.println("Missão não encontrada!");
             return;
         }
 
-        Colonia colonia = gestor.getColonia();
+        Colonia colonia = gestor.getColonia();//colonia do gestor
 
-        if (colonia.getHabitantes().isEmpty()) {
+        if (colonia.getHabitantes().isEmpty()){//verifica se a colonia esta vazia
             System.out.println("A colónia não tem habitantes!");
             return;
         }
 
         System.out.println("\nHabitantes da colónia:");
 
-        for (Habitante habitante : colonia.getHabitantes()) {
-            System.out.println(habitante.getIdHabitante()
-                    + " - " + habitante.getNome());
+        for (Habitante habitante : colonia.getHabitantes()){//percorre a lista de habitantes da colonia
+            System.out.println(habitante.getIdHabitante() + " - " + habitante.getNome());
         }
 
         System.out.print("ID do habitante: ");
@@ -195,20 +193,21 @@ public class MenuGestor {
 
         Habitante habitanteEscolhido = null;
 
-        for (Habitante habitante : colonia.getHabitantes()) {
+        for (Habitante habitante : colonia.getHabitantes()){//percorre os habitantes da colonia
 
-            if (habitante.getIdHabitante() == idHabitante) {
-                habitanteEscolhido = habitante;
+            if (habitante.getIdHabitante() == idHabitante){//se o id do habitante que queremos adicionar a missao corresponde a um id existente
+                habitanteEscolhido = habitante;//habitanteEscolhido guarda os dados do habitante a adicionar
                 break;
             }
         }
 
-        if (habitanteEscolhido == null) {
+        if (habitanteEscolhido == null){
             System.out.println("Habitante não encontrado!");
             return;
         }
 
-        if (missao.adicionarParticipante(habitanteEscolhido)) {
+        if (missao.adicionarParticipante(habitanteEscolhido)){//Vai ao metodo adicionarParticipante da classe Missao e
+        //  tenta adicionar o habitante, se não houver problemas retorna true e então aparece mensagem de sucesso
             System.out.println("Participante adicionado com sucesso!");
         } else {
             System.out.println("Não foi possível adicionar o participante!");
@@ -223,87 +222,85 @@ public class MenuGestor {
 
         Missao missao = procurarMissao(gestor);
 
-        if (missao == null) {
+        if (missao == null){//verifica se a missao existe
             System.out.println("Missão não encontrada!");
             return;
         }
 
-        if (missao.getEquipaParticipante().isEmpty()) {
+        if (missao.getEquipaParticipante().isEmpty()){//verifica se tem participantes
             System.out.println("A missão não tem participantes!");
             return;
         }
 
         System.out.println("\nParticipantes:");
 
-        for (Habitante habitante : missao.getEquipaParticipante()) {
-            System.out.println(habitante.getIdHabitante()
-                    + " - " + habitante.getNome());
+        for (Habitante habitante : missao.getEquipaParticipante()){//lista os participantes da missão
+            System.out.println(habitante.getIdHabitante() + " - " + habitante.getNome());
         }
 
         System.out.print("ID do habitante: ");
-        int idHabitante = Leitura.lerInteiro(teclado);
+        int idHabitante = Leitura.lerInteiro(teclado);//guarda o id do habitante a remover
 
         Habitante habitanteEscolhido = null;
 
-        for (Habitante habitante : missao.getEquipaParticipante()) {
+        for (Habitante habitante : missao.getEquipaParticipante()){//percorre a equipa participante
 
-            if (habitante.getIdHabitante() == idHabitante) {
-                habitanteEscolhido = habitante;
+            if (habitante.getIdHabitante() == idHabitante){//se o id dos habitantes que percorremos corresponder ao id a retirar 
+                habitanteEscolhido = habitante;//guardamos o habitante
                 break;
             }
         }
 
-        if (habitanteEscolhido == null) {
+        if (habitanteEscolhido == null){
             System.out.println("Participante não encontrado!");
             return;
         }
 
-        if (missao.removerParticipante(habitanteEscolhido)) {
+        if (missao.removerParticipante(habitanteEscolhido)){//chama o metodo removerParticipante da classe Missao
             System.out.println("Participante removido com sucesso!");
-        } else {
+        } else{
             System.out.println("Não foi possível remover o participante!");
         }
     }
 
     // Registar descoberta
 
-    private void registarDescoberta(GestorColonia gestor) {
+    private void registarDescoberta(GestorColonia gestor){
 
         System.out.println("\n===== REGISTAR DESCOBERTA =====");
 
         Missao missao = procurarMissao(gestor);
 
-        if (missao == null) {
+        if (missao == null){
             System.out.println("Missão não encontrada!");
             return;
         }
 
-        if (missao.getEquipaParticipante().isEmpty()) {
+        if (missao.getEquipaParticipante().isEmpty()){
             System.out.println("A missão não tem participantes!");
             return;
         }
-
+        //para registar a descoberta a missao tem q existir e ter participantes
         System.out.println("\nParticipantes:");
 
         for (Habitante habitante : missao.getEquipaParticipante()) {
-            System.out.println(habitante.getIdHabitante()
-                    + " - " + habitante.getNome());
+            System.out.println(habitante.getIdHabitante() + " - " + habitante.getNome());
         }
-
+        //mostramos todos os habitantes e o gestor escolhe o que registou a descoberta para ficar guardado
         System.out.print("ID do responsável: ");
         int idHabitante = Leitura.lerInteiro(teclado);
 
         Habitante responsavel = null;
 
-        for (Habitante habitante : missao.getEquipaParticipante()) {
+        for (Habitante habitante : missao.getEquipaParticipante()){
 
-            if (habitante.getIdHabitante() == idHabitante) {
+            if (habitante.getIdHabitante() == idHabitante){
                 responsavel = habitante;
                 break;
             }
         }
-
-        if (responsavel == null) {
+        //percorre a equipa que participou e guarda os dados do habitante que fez a descoberta
+        if (responsavel == null){
             System.out.println("Responsável não encontrado na equipa!");
             return;
         }
@@ -314,20 +311,14 @@ public class MenuGestor {
         System.out.print("Descrição: ");
         String descricao = teclado.nextLine();
 
-        if (tipo.isBlank() || descricao.isBlank()) {
+        if (tipo.isBlank() || descricao.isBlank()){//garantimos que o tipo e a descriçao nao sao em branco 
             System.out.println("Preencha todos os campos!");
             return;
         }
-
-        Descoberta descoberta = new Descoberta(
-                missao,
-                responsavel,
-                tipo,
-                LocalDate.now(),
-                descricao
-        );
-
-        if (missao.adicionarDescoberta(descoberta)) {
+        //declaramos uma nova descoberta
+        Descoberta descoberta = new Descoberta(missao, responsavel, tipo, LocalDate.now(), descricao);
+        
+        if (missao.adicionarDescoberta(descoberta)){//chamamos o metodo adicionarDescoberta da classe Missao
             System.out.println("Descoberta registada com sucesso!");
         } else {
             System.out.println("Não foi possível registar a descoberta!");
@@ -336,13 +327,13 @@ public class MenuGestor {
 
     // Alterar estado da missão
 
-    private void alterarEstadoMissao(GestorColonia gestor) {
+    private void alterarEstadoMissao(GestorColonia gestor){
 
         System.out.println("\n===== ALTERAR ESTADO =====");
 
         Missao missao = procurarMissao(gestor);
 
-        if (missao == null) {
+        if (missao == null){
             System.out.println("Missão não encontrada!");
             return;
         }
@@ -356,7 +347,7 @@ public class MenuGestor {
 
         int opcao = Leitura.lerInteiro(teclado);
 
-        switch (opcao) {
+        switch (opcao){
 
             case 1:
                 missao.alterarEstado(EstadoMissao.PLANEADA);
@@ -380,20 +371,18 @@ public class MenuGestor {
 
     // Consultar estatísticas
 
-    private void consultarEstatisticas(GestorColonia gestor) {
+    private void consultarEstatisticas(GestorColonia gestor){//mostra estatisticas gerais do gestor
 
         System.out.println("\n===== ESTATÍSTICAS =====");
 
         System.out.println("Gestor: " + gestor.getNome());
 
-        System.out.println("Missões supervisionadas: "
-                + gestor.calcularMissoesSupervisionadas());
+        System.out.println("Missões supervisionadas: " + gestor.calcularMissoesSupervisionadas());
 
         Colonia colonia = gestor.getColonia();
 
-        if (colonia != null) {
-            System.out.println("Missões concluídas na colónia: "
-                    + colonia.calcularMissoesConcluidas());
+        if (colonia != null){
+            System.out.println("Missões concluídas na colónia: " + colonia.calcularMissoesConcluidas());
         }
     }
 }

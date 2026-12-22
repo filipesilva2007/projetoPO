@@ -11,8 +11,8 @@ public class MenuUtilizador{
         this.teclado = teclado;
     }
 
-    public void editarDados(Utilizador utilizador){// o metodo recebe o utilizador que pretende alterar os seus dados, assim alteramos
-        //diretamente os dados do utilizador
+    public void editarDados(Utilizador utilizador){// o metodo recebe o utilizador que pretende
+    //  alterar os seus dados, assim alteramos diretamente os dados do utilizador
 
         int opcao;
 
