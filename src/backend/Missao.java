@@ -105,6 +105,9 @@ public class Missao implements Serializable {
 
     public boolean adicionarParticipante(Habitante habitante){
 
+        if(estado== EstadoMissao.CONCLUIDA){
+            return false;
+        }
         if (habitante == null || equipaParticipante.contains(habitante)){//verifica se o habitante é nulo ou já participa na missao
             return false;
         }
